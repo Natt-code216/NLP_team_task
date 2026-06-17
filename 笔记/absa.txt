@@ -1,0 +1,372 @@
+加载 Sentence-BERT 模型...
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10025.42it/s]
+
+加载数据...
+排外与歧视话题评论数: 3743
+
+准备文本...
+批量编码评论...
+计算相似度矩阵...
+
+分类结果（多标签，差距≤0.05）:
+  至少有一个属性的评论数: 3336 (89.1%)
+  具有多个属性的评论数: 1076 (28.7%)
+
+各属性出现次数（多标签，可重复计数）:
+  优越感: 2954次 (65.1%) ████████████████████████████████
+  就业歧视: 1096次 (24.1%) ████████████
+  消费压力: 489次 (10.8%) █████
+
+============================================================
+各属性负面/讽刺样例评论（标题+评论+点赞+IP+情感）
+============================================================
+
+【就业歧视】共 563 条负面/讽刺评论，展示前 5 条:
+  50. 标题: 普通人去上海发展有出路吗？张雪峰分析完醍醐灌顶
+     评论: 去外省上大学后悔的请列队！
+     相似度: 0.461, 情感: 2 (批判), 点赞: 4, IP: nan
+  63. 标题: 靠自己上海买房现实吗？张雪峰爱说实话
+     评论: 上海本地土著都活的很累。
+     相似度: 0.779, 情感: 2 (批判), 点赞: 13, IP: nan
+  89. 标题: 沪漂一年的真实感受
+     评论: 上海和深圳相比，还是更喜欢深圳，冬天不冷
+     相似度: 0.636, 情感: 2 (批判), 点赞: 25, IP: nan
+  126. 标题: 沪漂十年：外地人在上海工作生活体验|成本&职场&气候&子女教育
+     评论: 说上海排外的我简直要笑死，来我美丽的家乡福建泉州感受一下什么才是真正的排外 上海只是边界感强不care你而已，简直不要太爽
+     相似度: 0.767, 情感: 2 (批判), 点赞: 46, IP: nan
+  178. 标题: 街头采访，沪漂苏北人在上海的生活体验
+     评论: 前段时间听一个播客modern love，里面女主讲自己小时候住上海，说邻居对着她喊"racial slur"，我一开始还纳闷，国内还有种族歧视啊，后来一想，哦，估计喊的是"刚波宁"。。
+     相似度: 0.721, 情感: 2 (批判), 点赞: 29, IP: nan
+
+【消费压力】共 280 条负面/讽刺评论，展示前 5 条:
+  64. 标题: 靠自己上海买房现实吗？张雪峰爱说实话
+     评论: 上海本地土著都活的很累。
+     相似度: 0.766, 情感: 2 (批判), 点赞: 13, IP: nan
+  72. 标题: 塞雷：上海正常的中产，两三套的房子，上海1000万只能够买经济适用房？房贷款都得月还3万，上海人排外
+     评论: 上海话消失，上海人自己也要背锅，为了表现自己不排外，迎合外地人，自己放弃自己的语言，小孩说不来上海话，也不去引导甚至逼着小孩学。不是说上海小孩都很卷吗？能卷数学卷英语，怎么不去卷上海话？就因为卷了上海话也没价值。所以说到底就是自己不重视自己...
+     相似度: 0.712, 情感: 2 (批判), 点赞: 8, IP: nan
+  88. 标题: 沪漂一年的真实感受
+     评论: 上海和深圳相比，还是更喜欢深圳，冬天不冷
+     相似度: 0.655, 情感: 2 (批判), 点赞: 25, IP: nan
+  141. 标题: 8分钟了解一线城市就业现状、衣食住行及未来定居面临的压力
+     评论: 广州深圳都待过,搞得我有后遗症。 就是待在一线城市一天我都会感到烦躁害怕孤独。 所以回家了
+     相似度: 0.711, 情感: 2 (批判), 点赞: 192, IP: nan
+  162. 标题: 街头采访，沪漂苏北人在上海的生活体验
+     评论: 苏北idol的笑容
+     相似度: 0.492, 情感: 2 (批判), 点赞: 1072, IP: nan
+
+【优越感】共 1571 条负面/讽刺评论，展示前 5 条:
+  10. 标题: 沪漂一年的真实感受
+     评论: 作为杭州人，我朋友是上海的，去玩几次以后感觉上海压抑的可怕，特别是商场外面的街道塞满了自行车，电动车，路上都是各种高架桥。路上的行人也都是步履匆匆，节奏特别快，特别压抑。（虽然现在杭州也差不多是这样就是了，只能说还好我住在杭州郊区，但每次去...
+     相似度: 0.783, 情感: 2 (批判), 点赞: 310, IP: nan
+  16. 标题: 沪漂一年的真实感受
+     评论: 去上海上了一学期学 对上海祛魅了
+     相似度: 0.817, 情感: 2 (批判), 点赞: 131, IP: nan
+  62. 标题: 靠自己上海买房现实吗？张雪峰爱说实话
+     评论: 上海本地土著都活的很累。
+     相似度: 0.814, 情感: 2 (批判), 点赞: 13, IP: nan
+  71. 标题: 塞雷：上海正常的中产，两三套的房子，上海1000万只能够买经济适用房？房贷款都得月还3万，上海人排外
+     评论: 上海话消失，上海人自己也要背锅，为了表现自己不排外，迎合外地人，自己放弃自己的语言，小孩说不来上海话，也不去引导甚至逼着小孩学。不是说上海小孩都很卷吗？能卷数学卷英语，怎么不去卷上海话？就因为卷了上海话也没价值。所以说到底就是自己不重视自己...
+     相似度: 0.758, 情感: 2 (批判), 点赞: 8, IP: nan
+  82. 标题: 沪漂一年的真实感受
+     评论: 我是昆山人，上海给我的感觉是太纸醉金迷了，每次去玩或者转机路过的时候，都会给我一种我不属于这里的感觉，相比之下南京和北京倒是人情味高一些。
+     相似度: 0.780, 情感: 2 (批判), 点赞: 51, IP: nan
+
+============================================================
+各属性情感分析（基于多标签）
+============================================================
+
+【就业歧视】（出现 1096 次）
+  所有评论平均情感 (不加权): 0.322
+  所有评论平均情感 (点赞加权): 0.250
+  负面+讽刺评论数: 563
+  负面评论平均情感 (不加权): 0.009
+  负面评论平均情感 (点赞加权): 0.012
+
+【消费压力】（出现 489 次）
+  所有评论平均情感 (不加权): 0.299
+  所有评论平均情感 (点赞加权): 0.168
+  负面+讽刺评论数: 280
+  负面评论平均情感 (不加权): 0.013
+  负面评论平均情感 (点赞加权): 0.019
+
+【优越感】（出现 2954 次）
+  所有评论平均情感 (不加权): 0.330
+  所有评论平均情感 (点赞加权): 0.242
+  负面+讽刺评论数: 1571
+  负面评论平均情感 (不加权): 0.007
+  负面评论平均情感 (点赞加权): 0.020
+
+结果已保存: data/聚类结果/absa_analysis_final
+已保存: absa_multilabel_results.png
+
+✅ ABSA 分析完成（多标签 + 消费压力）！
+
+import pandas as pd
+import numpy as np
+from sentence_transformers import SentenceTransformer, util
+import matplotlib.pyplot as plt
+import os
+import warnings
+warnings.filterwarnings('ignore')
+
+plt.rcParams['font.sans-serif'] = ['DejaVu Sans']
+plt.rcParams['axes.unicode_minus'] = False
+
+# ==================== 配置 ====================
+DATA_FILE = 'data/聚类结果/merged/merged_data_final.csv'
+OUTPUT_DIR = 'data/聚类结果/absa_analysis_final'
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+# 属性模板（扩充）
+ATTRIBUTE_TEMPLATES = {
+    '就业歧视': [
+        "上海人抢外地人的工作", "外地人在上海找工作被歧视", "上海公司只招本地人",
+        "外地人就业机会少", "上海人排斥外地人打工", "外地人很难进好单位",
+        "上海人把好工作都占了", "外地人只能干脏活累活", "招聘歧视外地户籍",
+        "同工不同酬，外地人待遇差", "外地人晋升困难", "上海本地人优先录用",
+        "外地人工资低", "上海人垄断好岗位", "外地人没有发展空间"
+    ],
+    '消费压力': [
+        "上海消费太高", "沪币汇率离谱", "蜜雪冰城都喝不起", "上海物价贵得离谱",
+        "月薪一万在上海根本不够花", "上海生活成本太高", "一杯咖啡几十块",
+        "上海租房太贵", "一沪币等于三蜜雪冰城", "上海赚钱上海花，别想带回家",
+        "交通费都贵", "地铁涨价了", "吃饭太贵", "上海房租占工资一半",
+        "在上海活不起", "沪币梗"
+    ],
+    '优越感': [
+        "上海人优越感太强", "上海人看不起外地人", "上海人觉得自己高人一等",
+        "上海本地人高高在上", "上海人的优越感令人反感", "上海人骨子里瞧不起外地人",
+        "上海人总是摆出一副上等人的姿态", "上海本地人觉得外地人都低一等",
+        "上海人傲慢自大", "上海人天生有优越感", "上海人眼睛长在头顶上",
+        "上海人瞧不起乡下人", "上海人自以为是", "上海人觉得外地人都是乡下人",
+        "上海人的优越感让人不舒服"
+    ]
+}
+
+EMOTION_SCORE_MAP = {1: 1.0, 2: 0.0, 3: 0.5, 4: 0.2}
+STANCE_MAP = {1: '认同', 2: '批判', 3: '中立', 4: '批判'}
+
+SIMILARITY_THRESHOLD = 0.45
+GAP_THRESHOLD = 0.05
+TITLE_RELEVANCE_THRESHOLD = 0.4
+
+print("加载 Sentence-BERT 模型...")
+model = SentenceTransformer('./models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2')
+
+attribute_names = list(ATTRIBUTE_TEMPLATES.keys())
+# 准备模板
+template_sentences = []
+for attr in attribute_names:
+    template_sentences.extend(ATTRIBUTE_TEMPLATES[attr])
+template_embeddings = model.encode(template_sentences, convert_to_tensor=True)
+template_to_attr = []
+for i, attr in enumerate(attribute_names):
+    for _ in range(len(ATTRIBUTE_TEMPLATES[attr])):
+        template_to_attr.append(i)
+
+print("\n加载数据...")
+df = pd.read_csv(DATA_FILE, encoding='utf-8-sig')
+df_exclusion = df[df['unified_name'] == '排外与歧视'].copy()
+print(f"排外与歧视话题评论数: {len(df_exclusion)}")
+
+# 添加情感分数和立场
+df_exclusion['emotion_score'] = df_exclusion['emotion_label_id'].map(EMOTION_SCORE_MAP)
+df_exclusion['stance'] = df_exclusion['emotion_label_id'].map(STANCE_MAP)
+if 'title' not in df_exclusion.columns:
+    df_exclusion['title'] = ''
+df_exclusion['title'] = df_exclusion['title'].fillna('').astype(str)
+
+# 准备文本（标题+评论）
+print("\n准备文本...")
+combined_texts = []
+for idx, row in df_exclusion.iterrows():
+    title = row['title']
+    text = row['clean_content']
+    title_rel = row.get('title_relevance_score', 0.5)
+    if title_rel < TITLE_RELEVANCE_THRESHOLD or not title or len(title) < 5:
+        combined = text if isinstance(text, str) else ''
+    else:
+        combined = title + " " + text if isinstance(text, str) else title
+    combined_texts.append(combined)
+
+# 批量编码
+print("批量编码评论...")
+comment_embeddings = model.encode(combined_texts, convert_to_tensor=True, batch_size=32)
+print("计算相似度矩阵...")
+similarity_matrix = util.pytorch_cos_sim(comment_embeddings, template_embeddings).cpu().numpy()
+
+# 分类（多标签，差距阈值）
+all_attrs = []
+all_scores = []
+for i in range(similarity_matrix.shape[0]):
+    attr_scores = {}
+    for j, attr in enumerate(attribute_names):
+        indices = [k for k, a in enumerate(template_to_attr) if a == j]
+        max_score = max(similarity_matrix[i, indices]) if indices else 0
+        if max_score >= SIMILARITY_THRESHOLD:
+            attr_scores[attr] = max_score
+    if not attr_scores:
+        all_attrs.append([])
+        all_scores.append([])
+        continue
+    max_score = max(attr_scores.values())
+    selected = [(attr, score) for attr, score in attr_scores.items() if max_score - score <= GAP_THRESHOLD]
+    selected.sort(key=lambda x: x[1], reverse=True)
+    all_attrs.append([a for a, _ in selected])
+    all_scores.append([s for _, s in selected])
+
+df_exclusion['attributes'] = all_attrs
+df_exclusion['attr_scores'] = all_scores
+
+# 展开多标签（每条评论每个属性一行）
+exploded_rows = []
+for idx, row in df_exclusion.iterrows():
+    attrs = row['attributes']
+    scores = row['attr_scores']
+    if isinstance(attrs, list) and len(attrs) > 0:
+        for attr, score in zip(attrs, scores):
+            new_row = row.to_dict()
+            new_row['attribute'] = attr
+            new_row['attribute_score'] = score
+            exploded_rows.append(new_row)
+    else:
+        # 无属性的评论也保留，便于检查
+        new_row = row.to_dict()
+        new_row['attribute'] = None
+        new_row['attribute_score'] = 0
+        exploded_rows.append(new_row)
+
+exploded = pd.DataFrame(exploded_rows)
+
+# 统计（只计算有属性的评论）
+classified_df = exploded[exploded['attribute'].notna()]
+num_with_attr = classified_df['comment_id'].nunique() if 'comment_id' in classified_df.columns else len(classified_df)
+num_multi = classified_df.groupby('comment_id').size().gt(1).sum() if 'comment_id' in classified_df.columns else 0
+
+print(f"\n分类结果（多标签，差距≤{GAP_THRESHOLD}）:")
+print(f"  至少有一个属性的评论数: {num_with_attr} ({num_with_attr/len(df_exclusion)*100:.1f}%)")
+print(f"  具有多个属性的评论数: {num_multi} ({num_multi/len(df_exclusion)*100:.1f}%)")
+
+# 属性出现次数
+attr_counts = classified_df['attribute'].value_counts()
+print(f"\n各属性出现次数（多标签，可重复计数）:")
+for attr, cnt in attr_counts.items():
+    pct = cnt / len(classified_df) * 100
+    bar = '█' * int(pct / 2)
+    print(f"  {attr}: {cnt}次 ({pct:.1f}%) {bar}")
+
+# ==================== 打印样例（含点赞、IP、情感标签） ====================
+# ==================== 打印样例（只展示负面+讽刺评论） ====================
+print("\n" + "=" * 60)
+print("各属性负面/讽刺样例评论（标题+评论+点赞+IP+情感）")
+print("=" * 60)
+
+for attr in attribute_names:
+    # 只取负面(2)和讽刺(4)的评论
+    attr_negative = classified_df[(classified_df['attribute'] == attr) & (classified_df['emotion_label_id'].isin([2,4]))]
+    if len(attr_negative) == 0:
+        continue
+    sample_rows = attr_negative.head(5)
+    print(f"\n【{attr}】共 {len(attr_negative)} 条负面/讽刺评论，展示前 5 条:")
+    for i, row in sample_rows.iterrows():
+        text = row['clean_content']
+        title = row['title']
+        if len(text) > 120:
+            text = text[:120] + "..."
+        if len(title) > 60:
+            title = title[:60] + "..."
+        score = row['attribute_score']
+        like_cnt = row.get('like_count', 0)
+        ip = row.get('ip_location', '') if 'ip_location' in row else ''
+        emotion_id = row.get('emotion_label_id', 0)
+        stance = row.get('stance', '')
+        print(f"  {i+1}. 标题: {title}")
+        print(f"     评论: {text}")
+        print(f"     相似度: {score:.3f}, 情感: {emotion_id} ({stance}), 点赞: {like_cnt}, IP: {ip}")
+
+# ==================== 情感分析（多标签，每个属性独立统计） ====================
+print("\n" + "=" * 60)
+print("各属性情感分析（基于多标签）")
+print("=" * 60)
+
+attr_stats = []
+for attr in attribute_names:
+    attr_rows = classified_df[classified_df['attribute'] == attr]
+    if len(attr_rows) == 0:
+        continue
+    # 所有评论
+    avg_score_all = attr_rows['emotion_score'].mean()
+    weighted_avg_all = np.average(attr_rows['emotion_score'], weights=attr_rows['like_count'] + 1)
+    # 负面+讽刺
+    neg_rows = attr_rows[attr_rows['emotion_label_id'].isin([2,4])]
+    avg_score_neg = neg_rows['emotion_score'].mean() if len(neg_rows) > 0 else 0
+    weighted_avg_neg = np.average(neg_rows['emotion_score'], weights=neg_rows['like_count'] + 1) if len(neg_rows) > 0 else 0
+    
+    print(f"\n【{attr}】（出现 {len(attr_rows)} 次）")
+    print(f"  所有评论平均情感 (不加权): {avg_score_all:.3f}")
+    print(f"  所有评论平均情感 (点赞加权): {weighted_avg_all:.3f}")
+    print(f"  负面+讽刺评论数: {len(neg_rows)}")
+    if len(neg_rows) > 0:
+        print(f"  负面评论平均情感 (不加权): {avg_score_neg:.3f}")
+        print(f"  负面评论平均情感 (点赞加权): {weighted_avg_neg:.3f}")
+    
+    attr_stats.append({
+        'attribute': attr,
+        'total_occurrence': len(attr_rows),
+        'negative_occurrence': len(neg_rows),
+        'avg_emotion_all': round(avg_score_all, 3),
+        'weighted_emotion_all': round(weighted_avg_all, 3),
+        'avg_emotion_neg': round(avg_score_neg, 3),
+        'weighted_emotion_neg': round(weighted_avg_neg, 3)
+    })
+
+# 保存结果
+df_exclusion.to_csv(os.path.join(OUTPUT_DIR, 'absa_multilabel_full.csv'), index=False, encoding='utf-8-sig')
+classified_df.to_csv(os.path.join(OUTPUT_DIR, 'absa_multilabel_exploded.csv'), index=False, encoding='utf-8-sig')
+pd.DataFrame(attr_stats).to_csv(os.path.join(OUTPUT_DIR, 'absa_summary_multilabel.csv'), index=False, encoding='utf-8-sig')
+print(f"\n结果已保存: {OUTPUT_DIR}")
+
+# ==================== 可视化 ====================
+if len(attr_stats) > 0:
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+    attrs = [s['attribute'] for s in attr_stats]
+    occurrence = [s['total_occurrence'] for s in attr_stats]
+    negative_occurrence = [s['negative_occurrence'] for s in attr_stats]
+    x = np.arange(len(attrs))
+    width = 0.35
+    axes[0].bar(x - width/2, occurrence, width, label='All occurrences', color='#87CEEB')
+    axes[0].bar(x + width/2, negative_occurrence, width, label='Negative+Sarcastic', color='#F44336')
+    axes[0].set_xlabel('Attribute')
+    axes[0].set_ylabel('Occurrence Count')
+    axes[0].set_title('Attribute Mention Frequency (Multi-label)')
+    axes[0].set_xticks(x)
+    axes[0].set_xticklabels(attrs)
+    axes[0].legend()
+    for i, (occ, neg) in enumerate(zip(occurrence, negative_occurrence)):
+        axes[0].text(i - width/2, occ + 5, str(occ), ha='center', fontsize=9)
+        axes[0].text(i + width/2, neg + 5, str(neg), ha='center', fontsize=9)
+    
+    weighted_all = [s['weighted_emotion_all'] for s in attr_stats]
+    weighted_neg = [s['weighted_emotion_neg'] for s in attr_stats]
+    axes[1].bar(x - width/2, weighted_all, width, label='All comments', color='#87CEEB')
+    axes[1].bar(x + width/2, weighted_neg, width, label='Negative+Sarcastic', color='#F44336')
+    axes[1].axhline(y=0.5, color='gray', linestyle='--', alpha=0.7, label='Neutral (0.5)')
+    axes[1].set_xlabel('Attribute')
+    axes[1].set_ylabel('Average Emotion Score (Weighted by Likes)')
+    axes[1].set_title('Sentiment Score by Attribute')
+    axes[1].set_xticks(x)
+    axes[1].set_xticklabels(attrs)
+    axes[1].set_ylim(0, 1)
+    axes[1].legend()
+    for i, (all_s, neg_s) in enumerate(zip(weighted_all, weighted_neg)):
+        axes[1].text(i - width/2, all_s + 0.03, f'{all_s:.2f}', ha='center', fontsize=8)
+        axes[1].text(i + width/2, neg_s + 0.03, f'{neg_s:.2f}', ha='center', fontsize=8)
+    plt.tight_layout()
+    plt.savefig(os.path.join(OUTPUT_DIR, 'absa_multilabel_results.png'), dpi=150)
+    plt.close()
+    print("已保存: absa_multilabel_results.png")
+else:
+    print("没有足够的统计信息生成图表")
+
+print("\n✅ ABSA 分析完成（多标签 + 消费压力）！")

@@ -1,0 +1,414 @@
+============================================================
+舆情分析系统 - 热度突变点 + 情感突变点（点赞加权）
+点赞加权热度系数: 0.1
+情感加权系数: alpha=0.05
+点赞折算: 10 点赞 = 1 次认同
+============================================================
+总评论数: 13130
+有效时间数据: 13130
+
+已保存: quarterly_heat_weighted.csv
+
+============================================================
+热度突变点检测（增长率 > 100%）
+============================================================
+
+📈 【City Image】
+   🔥 突变点: 2023Q4
+      上一季度热度: 289.5
+      本季度热度:   2191.6
+      增长率: +657%
+   🔥 突变点: 2024Q3
+      上一季度热度: 106.7
+      本季度热度:   551.1
+      增长率: +416%
+   🔥 突变点: 2025Q3
+      上一季度热度: 444.0
+      本季度热度:   982.4
+      增长率: +121%
+
+📈 【Exclusion】
+   🔥 突变点: 2023Q3
+      上一季度热度: 205.6
+      本季度热度:   1042.0
+      增长率: +407%
+   🔥 突变点: 2023Q4
+      上一季度热度: 1042.0
+      本季度热度:   4120.1
+      增长率: +295%
+   🔥 突变点: 2024Q2
+      上一季度热度: 1005.7
+      本季度热度:   3732.1
+      增长率: +271%
+   🔥 突变点: 2025Q1
+      上一季度热度: 630.0
+      本季度热度:   2432.3
+      增长率: +286%
+   🔥 突变点: 2026Q2
+      上一季度热度: 768.5
+      本季度热度:   7465.0
+      增长率: +871%
+
+📈 【Food】
+   🔥 突变点: 2023Q3
+      上一季度热度: 22.4
+      本季度热度:   1337.3
+      增长率: +5870%
+   🔥 突变点: 2024Q1
+      上一季度热度: 1262.3
+      本季度热度:   10190.6
+      增长率: +707%
+   🔥 突变点: 2024Q3
+      上一季度热度: 524.9
+      本季度热度:   1433.0
+      增长率: +173%
+   🔥 突变点: 2025Q1
+      上一季度热度: 83.0
+      本季度热度:   182.6
+      增长率: +120%
+   🔥 突变点: 2025Q2
+      上一季度热度: 182.6
+      本季度热度:   9407.5
+      增长率: +5052%
+   🔥 突变点: 2026Q2
+      上一季度热度: 618.6
+      本季度热度:   8661.3
+      增长率: +1300%
+
+📈 【Housing】
+   🔥 突变点: 2023Q3
+      上一季度热度: 37.7
+      本季度热度:   912.5
+      增长率: +2320%
+   🔥 突变点: 2024Q1
+      上一季度热度: 612.6
+      本季度热度:   1268.7
+      增长率: +107%
+   🔥 突变点: 2024Q4
+      上一季度热度: 110.3
+      本季度热度:   2052.1
+      增长率: +1760%
+   🔥 突变点: 2025Q2
+      上一季度热度: 424.2
+      本季度热度:   3754.7
+      增长率: +785%
+   🔥 突变点: 2025Q4
+      上一季度热度: 3876.7
+      本季度热度:   11189.7
+      增长率: +189%
+   🔥 突变点: 2026Q2
+      上一季度热度: 512.1
+      本季度热度:   3134.5
+      增长率: +512%
+
+📈 【Old Shanghai】
+   🔥 突变点: 2023Q3
+      上一季度热度: 74.6
+      本季度热度:   465.9
+      增长率: +525%
+   🔥 突变点: 2023Q4
+      上一季度热度: 465.9
+      本季度热度:   7699.2
+      增长率: +1553%
+   🔥 突变点: 2024Q3
+      上一季度热度: 849.0
+      本季度热度:   2079.7
+      增长率: +145%
+   🔥 突变点: 2026Q1
+      上一季度热度: 36.4
+      本季度热度:   169.8
+      增长率: +366%
+   🔥 突变点: 2026Q2
+      上一季度热度: 169.8
+      本季度热度:   2615.7
+      增长率: +1440%
+
+📈 【Regional Difference】
+   🔥 突变点: 2024Q3
+      上一季度热度: 3.2
+      本季度热度:   10.7
+      增长率: +234%
+   🔥 突变点: 2025Q2
+      上一季度热度: 7.2
+      本季度热度:   46.9
+      增长率: +551%
+   🔥 突变点: 2025Q3
+      上一季度热度: 46.9
+      本季度热度:   119.3
+      增长率: +154%
+   🔥 突变点: 2026Q1
+      上一季度热度: 15.2
+      本季度热度:   101.4
+      增长率: +567%
+
+📈 【Shanghainese】
+   🔥 突变点: 2023Q3
+      上一季度热度: 24.4
+      本季度热度:   1130.9
+      增长率: +4535%
+   🔥 突变点: 2024Q4
+      上一季度热度: 79.5
+      本季度热度:   425.1
+      增长率: +435%
+   🔥 突变点: 2025Q3
+      上一季度热度: 88.9
+      本季度热度:   578.7
+      增长率: +551%
+   🔥 突变点: 2026Q2
+      上一季度热度: 45.5
+      本季度热度:   520.5
+      增长率: +1044%
+
+📈 【Social Class】
+   🔥 突变点: 2023Q3
+      上一季度热度: 96.6
+      本季度热度:   1236.6
+      增长率: +1180%
+   🔥 突变点: 2025Q3
+      上一季度热度: 47.0
+      本季度热度:   111.6
+      增长率: +137%
+   🔥 突变点: 2026Q2
+      上一季度热度: 62.0
+      本季度热度:   159.1
+      增长率: +157%
+
+已保存: emotion_temporal_weighted.csv
+
+============================================================
+情感突变点检测（基于加权情感分数）
+============================================================
+
+📉 【Exclusion】
+   情感范围: 0.106 ~ 0.433
+   突变点季度: 2024Q2, 2025Q3
+
+📉 【Old Shanghai】
+   情感范围: 0.156 ~ 0.720
+   突变点季度: 2024Q2, 2025Q3
+
+📉 【City Image】
+   情感范围: 0.174 ~ 0.603
+   突变点季度: 2024Q2, 2025Q3
+
+📉 【Shanghainese】
+   情感范围: 0.103 ~ 0.540
+   突变点季度: 2024Q2
+
+📉 【Housing】
+   情感范围: 0.243 ~ 0.634
+   突变点季度: 2024Q2, 2025Q3
+
+📉 【Food】
+   情感范围: 0.321 ~ 0.645
+   突变点季度: 2024Q2, 2025Q3
+
+📉 【Social Class】
+   情感范围: 0.103 ~ 0.798
+   突变点季度: 2024Q2, 2025Q3
+
+📉 【Regional Difference】
+   情感范围: 0.296 ~ 0.500
+   突变点季度: 2025Q2
+
+情感突变点汇总已保存: emotion_change_summary.csv
+
+生成热度曲线图...
+已保存: all_topics_heat_weighted.png
+
+生成情感趋势图...
+已保存: all_topics_emotion_weighted_trend.png
+
+生成有情感突变点的话题汇总图...
+已保存: all_spike_topics_emotion_weighted.png
+
+============================================================
+立场检测（10 点赞 = 1 次认同，反映公众认同）
+============================================================
+
+公众整体立场分布（折算为认同人数）:
+  Agree: 17349.7 人 ( 13.3%) ██████
+  Criticize: 46677.5 人 ( 35.9%) █████████████████
+  Neutral: 66069.7 人 ( 50.8%) █████████████████████████
+
+各话题公众立场（按平台，折算为认同人数）:
+
+【Exclusion】
+  bilibili: 认同 1488.1人 (6.7%), 批判 12548.0人 (56.5%), 中立 8159.6人 (36.8%)
+  zhihu: 认同 512.2人 (10.4%), 批判 3938.4人 (80.0%), 中立 474.7人 (9.6%)
+
+【Old Shanghai】
+  bilibili: 认同 4900.3人 (23.6%), 批判 6761.7人 (32.5%), 中立 9139.7人 (43.9%)
+
+【City Image】
+  bilibili: 认同 483.6人 (13.3%), 批判 268.7人 (7.4%), 中立 2881.5人 (79.3%)
+  zhihu: 认同 163.1人 (9.3%), 批判 1335.5人 (76.2%), 中立 254.6人 (14.5%)
+
+【Shanghainese】
+  bilibili: 认同 164.5人 (5.4%), 批判 909.3人 (29.6%), 中立 1993.3人 (65.0%)
+  zhihu: 认同 15.0人 (4.7%), 批判 273.4人 (85.4%), 中立 31.9人 (10.0%)
+
+【Housing】
+  bilibili: 认同 1113.2人 (4.4%), 批判 5456.7人 (21.4%), 中立 18941.1人 (74.2%)
+  zhihu: 认同 3.4人 (0.4%), 批判 571.2人 (66.8%), 中立 280.6人 (32.8%)
+
+【Food】
+  bilibili: 认同 7893.2人 (18.1%), 批判 13137.2人 (30.2%), 中立 22527.6人 (51.7%)
+  zhihu: 认同 280.0人 (43.7%), 批判 314.0人 (49.0%), 中立 46.5人 (7.3%)
+
+【Social Class】
+  zhihu: 认同 319.0人 (11.9%), 批判 1137.4人 (42.3%), 中立 1230.6人 (45.8%)
+
+【Regional Difference】
+  zhihu: 认同 14.1人 (9.5%), 批判 26.0人 (17.6%), 中立 108.0人 (72.9%)
+
+加权立场统计表已保存: stance_weighted_by_likes.csv
+
+生成立场对比图（按点赞折算为人数）...
+已保存: stance_weighted_combined.png
+
+============================================================
+分析完成！
+输出目录: data/聚类结果/tdt_analysis_final2
+============================================================
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import os
+
+plt.rcParams['font.sans-serif'] = ['DejaVu Sans']
+plt.rcParams['axes.unicode_minus'] = False
+
+# ==================== 配置 ====================
+OUTPUT_DIR = 'data/聚类结果/tdt_analysis_final2'
+
+# 话题英文映射（用于标题显示）
+TOPIC_NAMES_EN = {
+    0: 'Exclusion',
+    1: 'Old Shanghai',
+    2: 'City Image',
+    3: 'Shanghainese',
+    4: 'Housing',
+    5: 'Food',
+    6: 'Social Class',
+    7: 'Regional Difference'
+}
+
+# 话题中文到英文的反向映射（用于查找列名）
+CN_TO_EN = {
+    '排外与歧视': 'Exclusion',
+    '老上海文化': 'Old Shanghai',
+    '城市形象与发展': 'City Image',
+    '沪语保护': 'Shanghainese',
+    '房价焦虑': 'Housing',
+    '美食文化': 'Food',
+    '社会经济与阶级印象': 'Social Class',
+    '地域差异': 'Regional Difference'
+}
+
+# 读取热度数据
+heat_df = pd.read_csv(os.path.join(OUTPUT_DIR, 'quarterly_heat_weighted.csv'), encoding='utf-8-sig')
+
+# 读取热度突变点（如果存在）
+heat_change_file = os.path.join(OUTPUT_DIR, 'heat_change_points.csv')
+if os.path.exists(heat_change_file):
+    heat_changes = pd.read_csv(heat_change_file, encoding='utf-8-sig')
+    print(f"已加载热度突变点: {len(heat_changes)} 个")
+else:
+    heat_changes = None
+    print("未找到热度突变点文件")
+
+# ==================== 生成8个子图 ====================
+n_topics = len(TOPIC_NAMES_EN)
+n_cols = 3
+n_rows = (n_topics + n_cols - 1) // n_cols
+
+fig, axes = plt.subplots(n_rows, n_cols, figsize=(15, 5 * n_rows))
+axes = axes.flatten()
+
+for idx, (tid, topic_name_en) in enumerate(TOPIC_NAMES_EN.items()):
+    ax = axes[idx]
+    
+    # 尝试用英文列名查找
+    if topic_name_en in heat_df.columns:
+        topic_data = heat_df[['quarter', topic_name_en]].copy()
+        topic_data.columns = ['quarter', 'heat_value']
+    else:
+        # 如果英文列名不存在，尝试用中文列名
+        topic_name_cn = [k for k, v in CN_TO_EN.items() if v == topic_name_en]
+        if topic_name_cn and topic_name_cn[0] in heat_df.columns:
+            topic_data = heat_df[['quarter', topic_name_cn[0]]].copy()
+            topic_data.columns = ['quarter', 'heat_value']
+        else:
+            print(f"警告: 未找到话题 {topic_name_en}")
+            ax.text(0.5, 0.5, f'No Data for\n{topic_name_en}', ha='center', va='center', transform=ax.transAxes)
+            ax.set_title(topic_name_en)
+            ax.set_visible(True)
+            continue
+    
+    topic_data = topic_data.sort_values('quarter')
+    quarters = topic_data['quarter'].astype(str).tolist()
+    heat_values = topic_data['heat_value'].tolist()
+    
+    # 绘制热度曲线
+    ax.plot(quarters, heat_values, marker='o', linewidth=2, markersize=6, color='steelblue')
+    ax.set_xlabel('Quarter', fontsize=10)
+    ax.set_ylabel('Heat Value', fontsize=10)
+    ax.set_title(topic_name_en, fontsize=12, fontweight='bold')
+    ax.grid(True, alpha=0.3)
+    ax.tick_params(axis='x', rotation=45, labelsize=8)
+    
+    # 标注突变点
+    if heat_changes is not None:
+        # 尝试匹配话题名（可能是中文或英文）
+        if '话题' in heat_changes.columns:
+            # 将中文话题名转换为英文进行匹配
+            matched = False
+            for _, change in heat_changes.iterrows():
+                change_topic_cn = change['话题']
+                if CN_TO_EN.get(change_topic_cn) == topic_name_en:
+                    change_q = change['突变季度']
+                    growth_rate = change['增长率']
+                    if change_q in quarters:
+                        q_idx = quarters.index(change_q)
+                        heat_val = heat_values[q_idx]
+                        ax.scatter(change_q, heat_val, s=120, facecolors='none', edgecolors='red', linewidth=2.5)
+                        ax.annotate(growth_rate, xy=(change_q, heat_val), xytext=(5, 10),
+                                   textcoords='offset points', fontsize=8, color='red', fontweight='bold')
+                        matched = True
+            if not matched:
+                # 尝试直接用英文匹配
+                if 'topic' in heat_changes.columns:
+                    topic_changes = heat_changes[heat_changes['topic'] == topic_name_en]
+                    for _, change in topic_changes.iterrows():
+                        change_q = change['quarter'] if 'quarter' in change else change['突变季度']
+                        growth_rate = change['growth_rate_pct'] if 'growth_rate_pct' in change else change['增长率']
+                        if change_q in quarters:
+                            q_idx = quarters.index(change_q)
+                            heat_val = heat_values[q_idx]
+                            ax.scatter(change_q, heat_val, s=120, facecolors='none', edgecolors='red', linewidth=2.5)
+                            ax.annotate(f'+{growth_rate:.0f}%', xy=(change_q, heat_val), xytext=(5, 10),
+                                       textcoords='offset points', fontsize=8, color='red', fontweight='bold')
+        elif 'topic' in heat_changes.columns:
+            topic_changes = heat_changes[heat_changes['topic'] == topic_name_en]
+            for _, change in topic_changes.iterrows():
+                change_q = change['quarter'] if 'quarter' in change else change['突变季度']
+                growth_rate = change['growth_rate_pct'] if 'growth_rate_pct' in change else change['增长率']
+                if change_q in quarters:
+                    q_idx = quarters.index(change_q)
+                    heat_val = heat_values[q_idx]
+                    ax.scatter(change_q, heat_val, s=120, facecolors='none', edgecolors='red', linewidth=2.5)
+                    ax.annotate(f'+{growth_rate:.0f}%', xy=(change_q, heat_val), xytext=(5, 10),
+                               textcoords='offset points', fontsize=8, color='red', fontweight='bold')
+
+# 隐藏多余的子图
+for idx in range(len(TOPIC_NAMES_EN), len(axes)):
+    axes[idx].set_visible(False)
+
+plt.suptitle('All Topics Heat Trend with Spike Points (Weighted by Likes)', fontsize=16, fontweight='bold', y=1.02)
+plt.tight_layout()
+plt.savefig(os.path.join(OUTPUT_DIR, 'heat_subplots_with_spikes.png'), dpi=150, bbox_inches='tight')
+plt.close()
+
+print(f"已保存: {os.path.join(OUTPUT_DIR, 'heat_subplots_with_spikes.png')}")
+print("完成！")

@@ -1,0 +1,2169 @@
+话题聚类四步思路 
+第一步，bilibili所有评论进行话题无监督聚类，分成7类，编号0-6
+第二步，知乎所有评论进行话题无监督聚类，分成7类，编号0-6
+第三步，知乎将第3类话题重新拆分乘3类，编号7-9，目前可用话题编号0，1，2，3，4，5，7，8，9
+第四步，将知乎话题和bilibili话题进行相似度分析进行总体合并，最后所有的评论重新分成8类，编号0-7
+
+
+下面依次是结果和代码
+============================================================
+Bilibili Comment Clustering - With Title Relevance Analysis
+============================================================
+
+阈值配置说明:
+  - 词相似度阈值: 0.3
+  - 句子相似度阈值: 0.3
+  - 标题关联度阈值: 0.4
+
+Loading data...
+Raw data: 7656 rows
+Remove emotion-irrelevant (label=0): 7656 -> 7193
+从本地加载模型: ./models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10546.71it/s]
+Using dual-engine filter (word + sentence)
+
+Filtering Shanghai culture related comments...
+Culture filtering: 7193 -> 6597 (保留 91.7%)
+
+Tokenizing and preprocessing...
+After preprocessing: 6514
+
+Building embeddings...
+Batches: 100%|██████████| 204/204 [00:03<00:00, 68.00it/s] 
+Embedding dimension: (6514, 384)
+
+正在自动选择最佳聚类数（范围: 7 - 8）...
+--------------------------------------------------
+  尝试 k=7... 轮廓系数: 0.0818
+  尝试 k=8... 轮廓系数: 0.0746
+--------------------------------------------------
+✓ 最佳聚类数: k=7 (轮廓系数: 0.0818)
+
+Final clustering with k=7...
+
+===== B站聚类结果（共 7 个主题）=====
+
+【Topic 0】(1038条): 排外, 外地人, 上海人, 上海, 歧视
+【Topic 1】(839条): 阿姨, 爷叔, 上海, 结婚, 弄堂
+【Topic 2】(967条): 上海, 商场, 南京西路, 石库门, 商圈
+【Topic 3】(564条): 上海话, 方言, 排外, 吴语, 消失
+【Topic 4】(1463条): 房价, 房子, 租房, 上海, 月薪
+【Topic 5】(1104条): 本帮菜, 上海, 好吃, 饭店, 美食
+【Topic 6】(539条): 房价, 买房, 沪漂, 工资, 触底
+
+============================================================
+评论-标题关联度分析
+============================================================
+分析 6302 条评论-标题对...
+Batches: 100%|██████████| 197/197 [00:01<00:00, 114.47it/s]
+Batches: 100%|██████████| 197/197 [00:02<00:00, 84.70it/s] 
+
+关联度统计 (阈值=0.4):
+  - 相关: 3268 条 (50.2%)
+  - 不相关: 3246 条 (49.8%)
+  - 平均关联度: 0.411
+  - 中位数关联度: 0.401
+
+关联度分布:
+  0.0-0.2: 1015条 ( 15.6%) ███████
+  0.2-0.4: 2202条 ( 33.8%) ████████████████
+  0.4-0.6: 2016条 ( 30.9%) ███████████████
+  0.6-0.8: 1158条 ( 17.8%) ████████
+  0.8-1.0:   94条 (  1.4%) 
+
+高关联度样例 (>0.7):
+  标题: 从100万到1个亿能买到什么样的房子？上海房价大指南（上）！...
+  评论: 其他城市的 我好奇1亿能是什么房子 上海 我反而更好奇 100万是什么样的房子...
+  关联度: 0.808
+
+  标题: 100万-1个亿在上海能买到什么房子...
+  评论: 一些上海人，其实也蛮难过的。有个上海人身份，一个上海的房子，然后呢日子过的呢也是普普通通，一个月七八千的工资，有的可能才...
+  关联度: 0.736
+
+  标题: 100万-1个亿在上海能买到什么房子...
+  评论: 50w左右能在上海买房吗(真诚发问，因为家里有亲戚说攒50可以)...
+  关联度: 0.791
+
+  标题: 靠自己上海买房现实吗？张雪峰爱说实话...
+  评论: 上海机会是多的，你机会来了几年就买了，一直不温不火确实买不上。我是本地的，房子是自己出钱买的也32了，虽然家里很远市区上...
+  关联度: 0.795
+
+  标题: 上海200万和2亿的房子，差别能有多大？...
+  评论: 200万在上海崇明的做的宅基地，比2亿的舒服吧...
+  关联度: 0.845
+
+
+低关联度样例 (<0.25):
+  标题: 从100万到1个亿能买到什么样的房子？上海房价大指南（上）！...
+  评论: 稍微理性一点，仔细想想吹的什么优势全是勾式。这里面的差价，直接去买顶级教育、医疗等服务，比这钢筋水泥强多了...
+  关联度: 0.235
+
+  标题: 100万-1个亿在上海能买到什么房子...
+  评论: 这是最近看过最有趣的看房视频了，这风格挺好的。...
+  关联度: 0.063
+
+  标题: 100万-1个亿在上海能买到什么房子...
+  评论: 财源滚滚来这个寓意好啊...
+  关联度: 0.247
+
+  标题: 靠自己上海买房现实吗？张雪峰爱说实话...
+  评论: 不知道有些人杠什么，张这怕家长的错误引导，或者无知让一个特别优秀的孩子走上未来错误的道路上，这种能不急么。家长也感觉啥都...
+  关联度: 0.123
+
+  标题: 靠自己上海买房现实吗？张雪峰爱说实话...
+  评论: 可以理解张的意思：能培养一个优秀的孩子不容易，不要因为报了高校专项，被分去了个垃圾专业，毁了整个职业生涯。这是真心替孩子...
+  关联度: 0.165
+
+
+============================================================
+各话题评论-标题关联度分析
+============================================================
+
+Topic 0:
+  关键词: 排外/外地人/上海人
+  评论数: 1038
+  平均关联度: 0.503 (±0.206)
+  高关联比例: 68.3%
+  评价: 评论与标题中度相关 📊
+
+Topic 1:
+  关键词: 阿姨/爷叔/上海
+  评论数: 839
+  平均关联度: 0.357 (±0.173)
+  高关联比例: 38.1%
+  评价: 评论与标题关联度低 ⚠️ (可能跑题)
+
+Topic 2:
+  关键词: 上海/商场/南京西路
+  评论数: 967
+  平均关联度: 0.401 (±0.194)
+  高关联比例: 49.4%
+  评价: 评论与标题中度相关 📊
+
+Topic 3:
+  关键词: 上海话/方言/排外
+  评论数: 564
+  平均关联度: 0.523 (±0.186)
+  高关联比例: 73.9%
+  评价: 评论与标题中度相关 📊
+
+Topic 4:
+  关键词: 房价/房子/租房
+  评论数: 1463
+  平均关联度: 0.383 (±0.194)
+  高关联比例: 44.2%
+  评价: 评论与标题关联度低 ⚠️ (可能跑题)
+
+Topic 5:
+  关键词: 本帮菜/上海/好吃
+  评论数: 1104
+  平均关联度: 0.385 (±0.173)
+  高关联比例: 45.7%
+  评价: 评论与标题关联度低 ⚠️ (可能跑题)
+
+Topic 6:
+  关键词: 房价/买房/沪漂
+  评论数: 539
+  平均关联度: 0.343 (±0.145)
+  高关联比例: 35.6%
+  评价: 评论与标题关联度低 ⚠️ (可能跑题)
+  
+  
+  import os
+import re
+import warnings
+from collections import Counter
+
+import jieba
+import jieba.posseg as pseg
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import umap
+from sentence_transformers import SentenceTransformer, util
+from sklearn.cluster import KMeans
+from sklearn.decomposition import TruncatedSVD
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics import silhouette_score, silhouette_samples
+from sklearn.metrics.pairwise import cosine_similarity
+from sklearn.preprocessing import normalize
+import matplotlib
+
+warnings.filterwarnings('ignore')
+
+# ==================== 解决中文乱码 ====================
+plt.rcParams['font.sans-serif'] = ['DejaVu Sans']
+plt.rcParams['axes.unicode_minus'] = False
+
+# ==================== 配置 ====================
+input_file = 'data/bilibili_emotion_final_llm_rescued.csv'
+output_dir = 'data/聚类结果/bilibili'
+os.makedirs(output_dir, exist_ok=True)
+
+# 聚类数目范围
+MIN_TOPICS = 7
+MAX_TOPICS = 8
+
+# ==================== 阈值配置说明 ====================
+"""
+阈值设置说明:
+
+1. WORD_SIMILARITY_THRESHOLD = 0.30 (词相似度阈值)
+   - 作用: 判断评论是否包含同义词映射表中的词
+   - 取值范围: 0-1
+   - 推荐值: 0.25-0.35
+   - 0.30含义: 词匹配度超过30%即认为相关（非常宽松）
+
+2. SENTENCE_SIMILARITY_THRESHOLD = 0.30 (句子相似度阈值)
+   - 作用: 判断评论与参考句子的语义相似度
+   - 取值范围: 0-1
+   - 推荐值: 0.25-0.40
+   - 0.30含义: 语义相似度超过30%即认为相关
+
+3. TITLE_RELEVANCE_THRESHOLD = 0.40 (标题关联度阈值)
+   - 作用: 判断评论是否与视频标题相关
+   - 取值范围: 0-1
+   - 推荐值: 0.35-0.50
+   - 0.40含义: 评论与标题相似度超过40%即认为相关
+   - 低于此值的评论可能是"跑题"评论
+
+4. 过滤逻辑: 
+   - 内容过滤: 关键词命中 OR 词相似度>0.30 OR 句子相似度>0.30
+   - 标题关联度: 单独分析，用于评估评论质量，不过滤
+"""
+WORD_SIMILARITY_THRESHOLD = 0.30
+SENTENCE_SIMILARITY_THRESHOLD = 0.30
+TITLE_RELEVANCE_THRESHOLD = 0.40  # 标题关联度阈值
+
+# 本地模型路径
+LOCAL_MODEL_PATH = './models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2'
+
+# ==================== 海派文化核心关键词（已扩充） ====================
+RELEVANT_KEYWORDS = {
+    # ===== 核心地域词 =====
+    '上海', '上海人', '上海话', '沪语', '沪漂', '海派', '魔都',
+    
+    # ===== 地域相关 =====
+    '外地人', '本地人', '阿乡', '硬盘', 'YP', 'yp', '乡下人', '外省人',
+    
+    # ===== 负面情绪 =====
+    '排外', '歧视', '优越感', '看不起', '反感', '讨厌', '愤怒', '鄙视', '瞧不起',
+    
+    # ===== 文化相关 =====
+    '石库门', '弄堂', '方言', '吴语', '本帮菜', '生煎', '小笼包', '南翔',
+    
+    # ===== 城市发展 =====
+    '内环', '外环', '学区', '限购', '拆迁', '改造',
+    
+    # ===== 刻板印象 =====
+    '蜜雪冰城', '沪币', '精致穷', '网红', '小资', '咖啡',
+    
+    # ===== 人物称呼 =====
+    '阿姨', '爷叔', '沪爷', '310',
+    
+    # ===== 情感词 =====
+    '喜欢', '热爱', '怀念', '无奈', '气愤',
+    
+    # ===== B站特有 =====
+    'up', 'up主', '视频', '弹幕',
+    
+    # ===== 房价相关（新增扩充）=====
+    '房价', '买房', '购房', '楼市', '房市', '房源', '楼盘',
+    '房价下跌', '房价上涨', '房价太高', '买不起', '买房难',
+    '首付', '贷款', '按揭', '月供', '房贷',
+    '房产', '不动产', '商品房', '二手房', '新房', '老破小', '学区房',
+    '房价泡沫', '房价走势', '房价预测',
+    
+    # ===== 金额相关（新增扩充）=====
+    '万', '亿', '百万', '千万', '万元', '亿元',
+    '存款', '积蓄', '攒钱', '存钱', '工资',
+    
+    # ===== 名人/热点（新增扩充）=====
+    '张雪峰', '考研', '高考', '志愿',
+    
+    # ===== 教育/医疗/配套（新增扩充）=====
+    '教育', '医疗', '配套', '地段', '交通', '地铁',
+    '学校', '医院', '商圈', '商业',
+    
+    # ===== 上海地标（新增扩充）=====
+    '陆家嘴', '外滩', '静安寺', '人民广场', '南京西路', '淮海中路',
+    '徐家汇', '五角场', '虹桥', '浦东', '浦西',
+    
+    # ===== 生活方式 =====
+    '月薪', '收入', '生活', '打工', '工作', '就业', '工资'
+}
+
+DOMAIN_WORDS = RELEVANT_KEYWORDS | {
+    '上海房价', '上海楼市', '上海租房', '上海买房', '上海老房子',
+    '小区', '房子', '新房', '老房子', '学区房',
+    '就业', '工资', '公司', '教育', '医疗', '通勤', '地铁', '商圈',
+    '月薪', '收入', '拆迁户', '土著', '新上海人',
+    '房贷利率', '公积金', '限购政策', '房产税'
+}
+
+# ==================== 停用词 ====================
+STOP_WORDS = {
+    '的', '了', '在', '是', '有', '我', '你', '他', '她', '它', 
+    '个', '这', '那', '都', '就', '人', '也', '还', '要', '对',
+    '感觉', '觉得', '就是', '怎么', '这个', '现在', '没有', 
+    '可以', '什么', '一个', '一些', '一下', '能', '会', '去',
+    'up', 'up主', '谢谢', '加油', '支持', '点赞', '收藏', 
+    '关注', '博主', '作者', '视频',
+    '哈哈', '呵呵', '嘻嘻', '东西', '事情', '地方', '时候', 
+    '真的', '还是', '已经', '可能', '因为', '所以', '如果', 
+    '但是', '而且', '然后', '非常', '特别', '比较', '很多',
+    '有点', '有些', '一些', '这个', '那个', '这些', '那些',
+    '这里', '那里', '怎么', '什么', '为什么', '哪里', '我们',
+    '你们', '他们', '她们', '自己', '别人', '大家', '人家',
+    '知道', '看到', '听说', '觉得', '认为', '希望', '需要'
+}
+
+# ==================== 同义词映射表 ====================
+SYNONYM_MAP = {
+    '排外': ['排外', '排斥', '排挤', '排斥外人', '排他', '排外情绪'],
+    '歧视': ['歧视', '看不起', '瞧不起', '鄙视', '轻蔑', '瞧不上', '看不上'],
+    '优越感': ['优越感', '优越', '高高在上', '自傲', '傲慢', '高傲'],
+    '上海话': ['上海话', '沪语', '上海闲话', '沪语方言', '上海方言'],
+    '外地人': ['外地人', '外来人口', '外来人员', 'YP', '硬盘', '阿乡', '乡下人', '外省人'],
+    '本地人': ['本地人', '土著', '老上海', '310', '原住民'],
+    '房价': ['房价', '房价太高', '买房贵', '购房', '楼市', '房市', '房价下跌', '房价上涨'],
+    '拆迁': ['拆迁', '动迁', '拆房子', '拆迁户', '动迁户'],
+    '沪漂': ['沪漂', '外地打工', '上海打拼', '新上海人'],
+    '弄堂': ['弄堂', '里弄', '巷子', '老弄堂'],
+    '石库门': ['石库门', '老房子', '老式里弄', '石库门建筑'],
+    '生煎': ['生煎', '生煎包', '生煎馒头'],
+    '小笼包': ['小笼包', '小笼', '南翔小笼'],
+    '优越': ['优越', '高人一等', '自视甚高', '眼高手低'],
+    '买房': ['买房', '购房', '置业', '入手', '上车'],
+    '月薪': ['月薪', '工资', '收入', '薪水', '薪资'],
+}
+
+# ==================== 扩展的参考句子（70+条） ====================
+REFERENCE_SENTENCES = [
+    "上海人排外", "上海人看不起外地人", "上海人歧视外地人", "上海人优越感太强",
+    "外地人在上海被歧视", "YP滚出上海", "硬盘歧视外地人", "外地人滚出上海",
+    "上海本地人优越感", "上海人反感外地人", "被上海人歧视", "上海排外严重",
+    "上海话正在消失", "上海话没人说了", "沪语流失严重", "年轻人不会说上海话",
+    "保护上海话", "沪语应该被保护", "上海话快灭绝了", "沪语传承危机",
+    "上海房价太高", "上海买不起房", "上海房价离谱", "在上海买房压力大",
+    "上海房价泡沫", "上海买房太难了", "上海房价让人绝望", "上海租房也贵",
+    "上海拆迁暴富", "上海拆迁补偿太多", "上海拆迁户有钱", "拆迁分了十几套房",
+    "沪漂生活压力大", "在上海打工不容易", "上海生活成本高", "沪漂太难了",
+    "上海生煎好吃", "上海小笼包好吃", "上海本帮菜美味", "喜欢上海美食",
+    "喜欢上海的海派文化", "上海弄堂文化", "上海石库门有特色", "上海外滩美丽",
+]
+
+# ==================== 主题命名加权 ====================
+TOPIC_NAME_BONUS = {
+    '排外': 3.5, '歧视': 3.2, '沪语': 3.5, '上海话': 3.5, 
+    '石库门': 3.0, '房价': 3.2, '买房': 3.0, '租房': 2.8,
+    '老城厢': 2.8, '拆迁': 3.0, '武康路': 2.5, '弄堂': 2.8,
+    '本帮菜': 2.8, '小笼包': 2.5, '精致穷': 2.5, '阿姨': 2.0,
+    '外地人': 3.2, '本地人': 3.2, '优越感': 3.0, '硬盘': 3.5, 'YP': 3.5,
+    '张雪峰': 2.5, '月薪': 2.5, '工资': 2.3,
+}
+
+# ==================== 辅助函数 ====================
+def ensure_text(value):
+    if pd.isna(value):
+        return ''
+    return str(value).strip()
+
+def build_embedding_text(row):
+    parts = []
+    if 'title' in row and row['title']:
+        parts.append(row['title'])
+    if 'clean_content' in row and row['clean_content']:
+        parts.append(row['clean_content'])
+    return ' '.join(parts)
+
+def register_words():
+    for word in DOMAIN_WORDS:
+        jieba.add_word(word)
+    for synonyms in SYNONYM_MAP.values():
+        for syn in synonyms:
+            jieba.add_word(syn)
+    for place in ['南京西路', '淮海中路', '静安寺', '人民广场', '外滩', '陆家嘴']:
+        jieba.add_word(place)
+
+def preprocess(text):
+    words = pseg.cut(ensure_text(text))
+    cleaned = []
+    for word, flag in words:
+        token = word.strip()
+        if len(token) <= 1:
+            continue
+        if token in STOP_WORDS:
+            continue
+        if re.fullmatch(r'\d+(?:\.\d+)?', token):
+            continue
+        if token in DOMAIN_WORDS:
+            cleaned.append(token)
+            continue
+        if flag.startswith(('n', 'v', 'a')) or flag in {'vn', 'an', 'ns', 'nr', 'nt', 'nz', 'eng', 'i'}:
+            cleaned.append(token)
+    return ' '.join(cleaned)
+
+# ==================== 加载本地模型 ====================
+def load_embedding_model():
+    try:
+        if os.path.exists(LOCAL_MODEL_PATH):
+            print(f'从本地加载模型: {LOCAL_MODEL_PATH}')
+            model = SentenceTransformer(LOCAL_MODEL_PATH)
+            return model
+        else:
+            print(f'错误: 本地模型不存在于 {LOCAL_MODEL_PATH}')
+            return None
+    except Exception as e:
+        print(f'模型加载失败: {e}')
+        return None
+
+# ==================== 词相似度匹配 ====================
+def word_similarity_match(text, synonym_map):
+    if not isinstance(text, str):
+        return False, 0.0
+    
+    text_lower = text.lower()
+    max_score = 0.0
+    
+    for concept, synonyms in synonym_map.items():
+        for syn in synonyms:
+            if syn.lower() in text_lower:
+                score = min(1.0, len(syn) / 15.0 + 0.4)
+                if syn.lower() == text_lower:
+                    score = 1.0
+                if score > max_score:
+                    max_score = score
+    
+    return max_score > 0, max_score
+
+# ==================== 双引擎相关性判断 ====================
+def create_dual_engine_checker(model, ref_sentences, synonym_map,
+                                word_threshold=0.30, sentence_threshold=0.30):
+    ref_embeddings = model.encode(ref_sentences, convert_to_tensor=True)
+    
+    def is_relevant(content):
+        if not isinstance(content, str) or len(content) < 3:
+            return False
+        
+        for kw in RELEVANT_KEYWORDS:
+            if kw in content:
+                return True
+        
+        word_match, word_score = word_similarity_match(content, synonym_map)
+        if word_match and word_score >= word_threshold:
+            return True
+        
+        try:
+            content_emb = model.encode(content, convert_to_tensor=True)
+            cos_scores = util.pytorch_cos_sim(content_emb, ref_embeddings)[0]
+            max_sim = cos_scores.max().item()
+            if max_sim >= sentence_threshold:
+                return True
+        except:
+            pass
+        
+        return False
+    
+    return is_relevant
+
+# ==================== 标题关联度分析 ====================
+def analyze_title_comment_relevance(df, model, threshold=0.40):
+    """
+    分析评论与标题的关联度
+    返回: df with relevance_score and is_relevant_to_title
+    """
+    print('\n' + '=' * 60)
+    print('评论-标题关联度分析')
+    print('=' * 60)
+    
+    # 初始化列
+    df['title_relevance_score'] = 0.5
+    df['is_relevant_to_title'] = True
+    df['title_short'] = df['title'].apply(lambda x: x[:50] if isinstance(x, str) else '')
+    
+    # 过滤有效数据
+    has_title = (df['title'].notna()) & (df['title'] != '') & (df['title'].str.len() > 5)
+    has_comment = (df['clean_content'].notna()) & (df['clean_content'] != '') & (df['clean_content'].str.len() > 5)
+    valid_idx = has_title & has_comment
+    
+    if valid_idx.sum() == 0:
+        print('没有有效的标题-评论对')
+        return df
+    
+    print(f'分析 {valid_idx.sum()} 条评论-标题对...')
+    
+    # 提取数据
+    titles = df.loc[valid_idx, 'title'].tolist()
+    comments = df.loc[valid_idx, 'clean_content'].tolist()
+    
+    # 编码
+    title_embeddings = model.encode(titles, batch_size=32, show_progress_bar=True)
+    comment_embeddings = model.encode(comments, batch_size=32, show_progress_bar=True)
+    
+    # 计算余弦相似度
+    similarities = cosine_similarity(comment_embeddings, title_embeddings).diagonal()
+    
+    # 添加结果
+    df.loc[valid_idx, 'title_relevance_score'] = similarities
+    df['is_relevant_to_title'] = df['title_relevance_score'] >= threshold
+    
+    # 统计
+    relevant_count = df['is_relevant_to_title'].sum()
+    total = len(df)
+    print(f'\n关联度统计 (阈值={threshold}):')
+    print(f'  - 相关: {relevant_count} 条 ({relevant_count/total*100:.1f}%)')
+    print(f'  - 不相关: {total - relevant_count} 条 ({(total-relevant_count)/total*100:.1f}%)')
+    print(f'  - 平均关联度: {df["title_relevance_score"].mean():.3f}')
+    print(f'  - 中位数关联度: {df["title_relevance_score"].median():.3f}')
+    
+    # 分布统计
+    print(f'\n关联度分布:')
+    bins = [(0, 0.2), (0.2, 0.4), (0.4, 0.6), (0.6, 0.8), (0.8, 1.0)]
+    for low, high in bins:
+        count = len(df[(df['title_relevance_score'] >= low) & (df['title_relevance_score'] < high)])
+        pct = count / total * 100
+        bar = '█' * int(pct / 2)
+        print(f'  {low:.1f}-{high:.1f}: {count:>4}条 ({pct:>5.1f}%) {bar}')
+    
+    # 高关联度样例
+    print('\n高关联度样例 (>0.7):')
+    high_relevance = df[df['title_relevance_score'] > 0.7].head(5)
+    for _, row in high_relevance.iterrows():
+        title = row['title'][:50] if len(row['title']) > 50 else row['title']
+        comment = row['clean_content'][:60] if len(row['clean_content']) > 60 else row['clean_content']
+        print(f'  标题: {title}...')
+        print(f'  评论: {comment}...')
+        print(f'  关联度: {row["title_relevance_score"]:.3f}')
+        print()
+    
+    # 低关联度样例
+    print('\n低关联度样例 (<0.25):')
+    low_relevance = df[df['title_relevance_score'] < 0.25].head(5)
+    for _, row in low_relevance.iterrows():
+        title = row['title'][:50] if len(row['title']) > 50 else row['title']
+        comment = row['clean_content'][:60] if len(row['clean_content']) > 60 else row['clean_content']
+        print(f'  标题: {title}...')
+        print(f'  评论: {comment}...')
+        print(f'  关联度: {row["title_relevance_score"]:.3f}')
+        print()
+    
+    return df
+
+def analyze_relevance_by_topic(df, topic_col='topic_id'):
+    """按话题分析评论-标题关联度"""
+    print('\n' + '=' * 60)
+    print('各话题评论-标题关联度分析')
+    print('=' * 60)
+    
+    for topic in sorted(df[topic_col].unique()):
+        topic_df = df[df[topic_col] == topic]
+        avg_relevance = topic_df['title_relevance_score'].mean()
+        std_relevance = topic_df['title_relevance_score'].std()
+        high_ratio = (topic_df['title_relevance_score'] > 0.4).sum() / len(topic_df) * 100
+        
+        # 获取话题关键词
+        keywords = topic_df['keywords'].iloc[0] if 'keywords' in topic_df.columns and len(topic_df) > 0 else 'N/A'
+        
+        print(f'\nTopic {topic}:')
+        print(f'  关键词: {keywords[:50] if keywords != "N/A" else "N/A"}')
+        print(f'  评论数: {len(topic_df)}')
+        print(f'  平均关联度: {avg_relevance:.3f} (±{std_relevance:.3f})')
+        print(f'  高关联比例: {high_ratio:.1f}%')
+        
+        if avg_relevance > 0.55:
+            print(f'  评价: 评论与标题高度相关 ✅')
+        elif avg_relevance > 0.40:
+            print(f'  评价: 评论与标题中度相关 📊')
+        else:
+            print(f'  评价: 评论与标题关联度低 ⚠️ (可能跑题)')
+
+# ==================== 聚类相关函数 ====================
+def find_best_k(embeddings, min_k, max_k):
+    print(f'\n正在自动选择最佳聚类数（范围: {min_k} - {max_k}）...')
+    print('-' * 50)
+    
+    best_k = min_k
+    best_score = -1
+    all_scores = {}
+    
+    for k in range(min_k, max_k + 1):
+        print(f'  尝试 k={k}...', end=' ')
+        kmeans = KMeans(n_clusters=k, random_state=42, n_init=20)
+        labels = kmeans.fit_predict(embeddings)
+        
+        if len(set(labels)) > 1:
+            score = silhouette_score(embeddings, labels)
+        else:
+            score = -1
+        
+        all_scores[k] = score
+        print(f'轮廓系数: {score:.4f}')
+        
+        if score > best_score:
+            best_score = score
+            best_k = k
+    
+    print('-' * 50)
+    print(f'✓ 最佳聚类数: k={best_k} (轮廓系数: {best_score:.4f})')
+    
+    return best_k, best_score, all_scores
+
+def extract_topic_keywords(df, processed_col='processed', topn=6):
+    vectorizer = TfidfVectorizer(
+        max_features=5000,
+        min_df=2,
+        max_df=0.85,
+        tokenizer=str.split,
+        token_pattern=None,
+    )
+    tfidf = vectorizer.fit_transform(df[processed_col])
+    terms = vectorizer.get_feature_names_out()
+
+    topic_info = []
+    cluster_keywords = {}
+
+    for label in sorted(df['topic_id'].unique()):
+        mask = (df['topic_id'].to_numpy() == label)
+        if mask.sum() == 0:
+            continue
+        center = tfidf[mask].mean(axis=0).A1
+        ranked = center.argsort()[::-1]
+        picked = []
+        scored_terms = []
+        for idx in ranked[:50]:
+            term = terms[idx]
+            if len(term) <= 1 or term in STOP_WORDS:
+                continue
+            score = float(center[idx])
+            if term in TOPIC_NAME_BONUS:
+                score *= TOPIC_NAME_BONUS[term]
+            elif term in DOMAIN_WORDS:
+                score *= 1.2
+            scored_terms.append((term, score))
+        scored_terms.sort(key=lambda x: x[1], reverse=True)
+        for term, _ in scored_terms:
+            if term not in picked:
+                picked.append(term)
+            if len(picked) >= topn:
+                break
+
+        cluster_keywords[label] = picked
+        topic_info.append({
+            'topic_id': label,
+            'count': int(mask.sum()),
+            'keywords': '/'.join(picked[:5]),
+        })
+
+    return pd.DataFrame(topic_info), cluster_keywords
+
+def print_topics(df, cluster_keywords):
+    print(f'\n===== B站聚类结果（共 {len(df["topic_id"].unique())} 个主题）=====\n')
+    for label in sorted(df['topic_id'].unique()):
+        count = (df['topic_id'] == label).sum()
+        keywords = cluster_keywords.get(label, [])
+        print(f'【Topic {label}】({count}条): {", ".join(keywords[:5])}')
+
+def build_embeddings(texts, model):
+    if model is not None:
+        embeddings = model.encode(
+            texts,
+            batch_size=32,
+            show_progress_bar=True,
+            normalize_embeddings=True,
+        )
+        return np.asarray(embeddings, dtype=np.float32)
+    
+    vectorizer = TfidfVectorizer(max_features=3000, min_df=2, max_df=0.85)
+    tfidf = vectorizer.fit_transform(texts)
+    dims = min(50, tfidf.shape[1] - 1)
+    reduced = TruncatedSVD(n_components=dims, random_state=42).fit_transform(tfidf)
+    reduced = normalize(reduced)
+    return np.asarray(reduced, dtype=np.float32)
+
+# ==================== 主程序 ====================
+def main():
+    print('=' * 60)
+    print('Bilibili Comment Clustering - With Title Relevance Analysis')
+    print('=' * 60)
+    
+    print(f'\n阈值配置说明:')
+    print(f'  - 词相似度阈值: {WORD_SIMILARITY_THRESHOLD}')
+    print(f'  - 句子相似度阈值: {SENTENCE_SIMILARITY_THRESHOLD}')
+    print(f'  - 标题关联度阈值: {TITLE_RELEVANCE_THRESHOLD}')
+    
+    print('\nLoading data...')
+    df = pd.read_csv(input_file, encoding='gbk')
+    print(f'Raw data: {len(df)} rows')
+    
+    # 1. 删除情感无关评论（标签0）
+    if 'emotion_label_id' in df.columns:
+        before = len(df)
+        df = df[df['emotion_label_id'] != 0].reset_index(drop=True)
+        print(f'Remove emotion-irrelevant (label=0): {before} -> {len(df)}')
+    
+    # 2. 填充缺失列
+    for col in ['clean_content', 'title']:
+        if col not in df.columns:
+            df[col] = ''
+    df['clean_content'] = df['clean_content'].fillna('').astype(str)
+    df['title'] = df['title'].fillna('').astype(str)
+    
+    # 3. 加载模型
+    model = load_embedding_model()
+    if model is None:
+        print('Model load failed, exiting...')
+        return
+    
+    # 4. 过滤海派文化相关评论
+    print(f'Using dual-engine filter (word + sentence)')
+    is_relevant = create_dual_engine_checker(
+        model, REFERENCE_SENTENCES, SYNONYM_MAP,
+        word_threshold=WORD_SIMILARITY_THRESHOLD,
+        sentence_threshold=SENTENCE_SIMILARITY_THRESHOLD
+    )
+    
+    print('\nFiltering Shanghai culture related comments...')
+    df['is_relevant'] = df['clean_content'].apply(is_relevant)
+    before = len(df)
+    df = df[df['is_relevant'] == True].reset_index(drop=True)
+    print(f'Culture filtering: {before} -> {len(df)} (保留 {len(df)/before*100:.1f}%)')
+    
+    if len(df) < 500:
+        print(f'Warning: Only {len(df)} comments remaining')
+        return
+    
+    # 5. 准备文本
+    df['analysis_text'] = df.apply(build_embedding_text, axis=1)
+    register_words()
+    
+    print('\nTokenizing and preprocessing...')
+    df['processed'] = df['analysis_text'].apply(preprocess)
+    df = df[df['processed'].str.len() > 10].reset_index(drop=True)
+    print(f'After preprocessing: {len(df)}')
+    
+    # 6. 构建向量
+    print('\nBuilding embeddings...')
+    embeddings = build_embeddings(df['analysis_text'].tolist(), model)
+    print(f'Embedding dimension: {embeddings.shape}')
+    
+    # 7. 自动选择最佳聚类数
+    best_k, best_score, all_scores = find_best_k(embeddings, MIN_TOPICS, MAX_TOPICS)
+    
+    # 8. 聚类
+    print(f'\nFinal clustering with k={best_k}...')
+    kmeans = KMeans(n_clusters=best_k, random_state=42, n_init=20)
+    df['topic_id'] = kmeans.fit_predict(embeddings)
+    
+    # 9. 提取关键词
+    topic_summary, cluster_keywords = extract_topic_keywords(df)
+    
+    # 将关键词添加到df中（用于后续分析）
+    for label, keywords in cluster_keywords.items():
+        df.loc[df['topic_id'] == label, 'keywords'] = '/'.join(keywords[:3])
+    
+    print_topics(df, cluster_keywords)
+    
+    # 10. 标题关联度分析
+    df = analyze_title_comment_relevance(df, model, threshold=TITLE_RELEVANCE_THRESHOLD)
+    analyze_relevance_by_topic(df)
+    
+    # 11. 保存结果
+    clustered_path = os.path.join(output_dir, 'clustered_data.csv')
+    keywords_path = os.path.join(output_dir, 'topic_keywords.csv')
+    title_relevance_path = os.path.join(output_dir, 'title_relevance_analysis.csv')
+    
+    df.to_csv(clustered_path, index=False, encoding='utf-8-sig')
+    topic_summary.to_csv(keywords_path, index=False, encoding='utf-8-sig')
+    
+    # 保存标题关联度分析结果
+    relevance_summary = df.groupby('topic_id').agg({
+        'title_relevance_score': ['mean', 'std', 'count'],
+        'is_relevant_to_title': 'sum'
+    }).round(4)
+    relevance_summary.to_csv(title_relevance_path, encoding='utf-8-sig')
+    
+    print(f'\nResults saved:')
+    print(f'  - Clustered data: {clustered_path}')
+    print(f'  - Topic keywords: {keywords_path}')
+    print(f'  - Title relevance: {title_relevance_path}')
+    
+    print('\n' + '=' * 60)
+    print('✅ Clustering Complete!')
+    print('=' * 60)
+
+if __name__ == '__main__':
+    main()
+
+============================================================
+知乎评论聚类分析 - 双引擎版本（含标题关联度）
+============================================================
+
+配置参数:
+  - 模型路径: ./models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  - 聚类数: 7
+  - 词相似度阈值: 0.25
+  - 句子相似度阈值: 0.25
+  - 标题关联度阈值: 0.4
+
+正在加载知乎数据...
+原始数据: 8827 条
+删除情感无关评论: 8827 -> 7429 条
+从本地加载模型: ./models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10693.31it/s]
+生成了 17 个参考句子
+同义词映射覆盖 7 个概念
+使用双引擎判断（词相似度 + 句子相似度）
+
+正在过滤海派文化相关评论...
+海派文化过滤: 7429 -> 6616 条 (89.1%)
+
+正在分词预处理...
+预处理后剩余 6616 条
+
+===== 预处理样例 =====
+1. 原文: 上海人真的会排斥外地人嘛? 大兴这个词你搞错了。上海人说假冒伪劣叫大兴是因为黄浦区大兴街的原因，那里旧上海是旧货一条街，旧货么，肯定有翻新或者质量问题了。现在这...
+   处理后: 上海人 排斥 外地人 搞错 上海人 黄浦区 原因 上海 旧货 一条街 旧货 肯定 翻新 质量 问题 拆迁 新房 没造 烂尾 造好 不会 买得起 属于 豪宅...
+
+2. 原文: 上海人真的会排斥外地人嘛? 乡喔宁就乡喔宁，有啥要紧的，我就是乡喔宁，怎么啦...
+   处理后: 上海人 排斥 外地人 要紧...
+
+3. 原文: 上海人真的会排斥外地人嘛? 喜欢展现优越感，是人类的本性。有什么就标榜什么。扯出一些自以为高别人一等的要素，凸显自己的优越感：出生地，血统……甚至连有钱人之间，...
+   处理后: 上海人 排斥 外地人 喜欢 展现 优越感 人类 本性 标榜 要素 凸显 优越感 出生地 血统 有钱人 鄙视 暴发户 践踏 方式...
+
+
+正在构建语义向量...
+Batches: 100%|██████████| 207/207 [00:02<00:00, 72.83it/s] 
+向量维度: (6616, 384)
+
+正在进行 KMeans 聚类（k=7）...
+轮廓系数: 0.0682
+
+============================================================
+基于语义相似度提取排外与歧视话题
+============================================================
+
+找到 2651 条排外相关评论
+创建新话题: Topic 7 (排外与歧视)
+平均语义相似度: 0.690
+
+排外评论样例:
+  1. 大兴这个词你搞错了。上海人说假冒伪劣叫大兴是因为黄浦区大兴街的原因，那里旧上海是旧货一条街，旧货么，肯定有翻新或者质量问题了。现在这地方早拆迁了，新房没造好（烂...
+  2. 喜欢展现优越感，是人类的本性。有什么就标榜什么。扯出一些自以为高别人一等的要素，凸显自己的优越感：出生地，血统……甚至连有钱人之间，都要老钱鄙视“暴发户”。这种...
+  3. 没有啊 我觉得大家都挺喜欢上海人。上海男人是模范男人，上海女人是精致女人。...
+  4. 据我所知，最接近上海话的是崇海启三地的方言，喷神莫非是那里的人？...
+  5. 我去上海旅游，没遇到排外的现象，个人也无法判断哪个是上海人，但是整体服务质量还是不错的，去买隐形眼镜店员都要帮我亲自戴上，司机师傅会主动下客后从后备箱拿行李出来...
+
+===== 知乎聚类结果（8个主题）=====
+
+【主题0】(216条): 南北, 南方人, 有趣, 事件, 差异, 崇尚, 逻辑
+【主题1】(407条): 女性, 喜欢, 上海人, 辨认, 小杨生煎, 味道, 发现
+【主题2】(790条): 最大, 问题, 存在, 城市, 繁华, 城市规划, 感受
+【主题3】(746条): 房价, 持续, 走低, 房价下跌, 上海房价, 开始, 年轻人
+【主题4】(675条): 上海人, 乡下人, 方言, 本地人, 感受, 奋斗, 瞧不起
+【主题5】(307条): 蜜雪冰城, 柠檬, 上市, 建筑, 盖成, 消费者, 看待
+【主题6】(824条): 富人, 日子, 有钱, 坐标, 家庭, 土著, 奴性
+【主题7】(2651条): 上海人, 广东, 城市, 本地人, 上海话, 喜欢, 外地人
+
+============================================================
+评论-标题关联度分析
+============================================================
+分析 6396 条评论-标题对...
+Batches: 100%|██████████| 200/200 [00:01<00:00, 123.15it/s]
+Batches: 100%|██████████| 200/200 [00:02<00:00, 83.39it/s] 
+关联度统计 (阈值=0.4):
+  - 相关: 3605 条 (54.5%)
+  - 不相关: 3011 条 (45.5%)
+  - 平均关联度: 0.429
+  - 中位数关联度: 0.436
+
+关联度分布:
+  0.0-0.2: 1043条 ( 15.8%) ███████
+  0.2-0.4: 1937条 ( 29.3%) ██████████████
+  0.4-0.6: 1936条 ( 29.3%) ██████████████
+  0.6-0.8: 1528条 ( 23.1%) ███████████
+  0.8-1.0:  141条 (  2.1%) █
+
+高关联度样例 (>0.7):
+  标题: 上海人真的会排斥外地人嘛?
+  评论: 没有啊 我觉得大家都挺喜欢上海人。上海男人是模范男人，上海女人是精致女人。
+  关联度: 0.767
+
+  标题: 上海人真的会排斥外地人嘛?
+  评论: 表面上是不排外了，婚恋市场上看看。小红书上一堆北京土著吆喝着只找北京土著，上海本地人也好不到哪里去。我一个四代北京人，也...
+  关联度: 0.735
+
+  标题: 上海人真的会排斥外地人嘛?
+  评论: 确实，以前的的确会看不起哪怕你是上海乡下的
+  关联度: 0.823
+
+  标题: 上海人真的会排斥外地人嘛?
+  评论: 我对网上认识的沪漂持保留意见，大部分在心里不太尊重上海文化以及上海人
+  关联度: 0.817
+
+  标题: 上海人真的会排斥外地人嘛?
+  评论: 疫情那段时间根据上海的表现我觉得外地人再去上海那真的是挺见的
+  关联度: 0.778
+
+
+低关联度样例 (<0.25):
+  标题: 上海人真的会排斥外地人嘛?
+  评论: 乡喔宁就乡喔宁，有啥要紧的，我就是乡喔宁，怎么啦
+  关联度: 0.202
+
+  标题: 上海人真的会排斥外地人嘛?
+  评论: 那个时候民风那么彪悍吗听到别人说是乡下直接去打?
+  关联度: 0.234
+
+  标题: 感觉现在反倒成了全国歧视上海，上海人还好吗？
+  评论: 社会存在决定社会意识，社会意识反作用于社会存在
+  关联度: 0.243
+
+  标题: 感觉现在反倒成了全国歧视上海，上海人还好吗？
+  评论: 成都是假打和强迫松弛
+  关联度: 0.226
+
+  标题: 感觉现在反倒成了全国歧视上海，上海人还好吗？
+  评论: 深刻的洞察力
+  关联度: 0.162
+
+
+============================================================
+各话题评论-标题关联度分析
+============================================================
+
+Topic 0:
+  评论数: 216
+  平均关联度: 0.375
+  评价: 评论与标题关联度低 ⚠️
+
+Topic 1:
+  评论数: 407
+  平均关联度: 0.299
+  评价: 评论与标题关联度低 ⚠️
+
+Topic 2:
+  评论数: 790
+  平均关联度: 0.271
+  评价: 评论与标题关联度低 ⚠️
+
+Topic 3:
+  评论数: 746
+  平均关联度: 0.291
+  评价: 评论与标题关联度低 ⚠️
+
+Topic 4:
+  评论数: 675
+  平均关联度: 0.307
+  评价: 评论与标题关联度低 ⚠️
+
+Topic 5:
+  评论数: 307
+  平均关联度: 0.385
+  评价: 评论与标题关联度低 ⚠️
+
+Topic 6:
+  评论数: 824
+  平均关联度: 0.299
+  评价: 评论与标题关联度低 ⚠️
+
+Topic 7:
+  评论数: 2651
+  平均关联度: 0.615
+  评价: 评论与标题高度相关 ✅
+
+结果已保存:
+  - 聚类数据: data/聚类结果/zhihu/clustered_data.csv
+  - 主题关键词: data/聚类结果/zhihu/topic_keywords.csv
+  - 标题关联度分析: data/聚类结果/zhihu/title_relevance_analysis.csv
+  - 可视化: data/聚类结果/zhihu/cluster_visualization.png
+
+============================================================
+聚类完成！
+============================================================
+
+知乎Topic 7语义拆分（基于语义相似度）
+============================================================
+
+加载知乎聚类结果...
+总数据: 6616 条
+
+原始话题分布:
+  Topic 0: 216条
+  Topic 1: 407条
+  Topic 2: 790条
+  Topic 3: 746条
+  Topic 4: 675条
+  Topic 5: 307条
+  Topic 6: 824条
+  Topic 7: 2651条
+
+提取Topic 7: 2651 条
+从本地加载模型: ./models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11116.58it/s]
+原始Topic 7数据: 2651 条
+
+计算语义相似度...
+
+拆分结果（语义相似度阈值0.55）:
+  - 排外与歧视: 2030 条 (76.6%)
+  - 沪语保护: 272 条 (10.3%)
+  - 泛上海话题: 349 条 (13.2%)
+
+子话题 ID	名称	关键词（Top 5）	说明
+Topic 8	排外与歧视	排外, 歧视, 外地人, 优越感, 看不起	语义匹配得分最高的一类，直接对应“排外”争议
+Topic 9	沪语保护	上海话, 方言, 消失, 保护, 吴语	语义匹配沪语保护类句子，关注语言消亡
+Topic 10	泛上海话题	上海, 城市, 发展, 海派, 文化	剩余评论，讨论上海城市形象、文化等，不涉及排外或沪语
+
+排外评论样例（语义匹配）:
+  1. 大兴这个词你搞错了。上海人说假冒伪劣叫大兴是因为黄浦区大兴街的原因，那里旧上海是旧货一条街，旧货么，肯定有翻新或者质量问题了。现在这地方早拆迁了，新房没造好（烂... (相似度: 0.714)
+  2. 没有啊 我觉得大家都挺喜欢上海人。上海男人是模范男人，上海女人是精致女人。... (相似度: 0.778)
+  3. 我去上海旅游，没遇到排外的现象，个人也无法判断哪个是上海人，但是整体服务质量还是不错的，去买隐形眼镜店员都要帮我亲自戴上，司机师傅会主动下客后从后备箱拿行李出来... (相似度: 0.688)
+  4. 表面上是不排外了，婚恋市场上看看。小红书上一堆北京土著吆喝着只找北京土著，上海本地人也好不到哪里去。我一个四代北京人，也算不上老北京，人家得往上数六代…，... (相似度: 0.744)
+  5. 确实，以前的的确会看不起哪怕你是上海乡下的... (相似度: 0.849)
+
+沪语评论样例（语义匹配）:
+  1. 据我所知，最接近上海话的是崇海启三地的方言，喷神莫非是那里的人？... (相似度: 0.719)
+  2. 杭州不mean吗小时候骂人的方言都是外地佬... (相似度: 0.663)
+  3. 看看上海阿姨相亲就知道了... (相似度: 0.664)
+  4. 海派文化已经死掉了。上海话最后一次更新词汇还是民国时期。上海现在根本就没有文化话语权。... (相似度: 0.765)
+  5. 上海各级政府要多宣传上海各行各业的几十年的对外省的帮扶！要宣传！在电视、电台、歌曲、真人真事的宣传！... (相似度: 0.681)
+
+泛上海评论样例（语义匹配）:
+  1. 喜欢展现优越感，是人类的本性。有什么就标榜什么。扯出一些自以为高别人一等的要素，凸显自己的优越感：出生地，血统……甚至连有钱人之间，都要老钱鄙视“暴发户”。这种... (相似度: 0.386)
+  2. 教育越落后的地方越喜欢歧视，这和发不发达没关系，纯粹是缺教养。... (相似度: 0.458)
+  3. 这大概是人类通病，连兰州这个山沟沟里都能发明出“地县人”这样的称呼，嘴里说出“地县人”的时候，脸上的优越感是藏不住的。当年我舅舅去宝鸡出差，用他的话说就是去“下... (相似度: 0.424)
+  4. 排毒不排外，不遵守规矩，肆意妄为，败坏整体风气的，就是外星人，也要受惩罚... (相似度: 0.357)
+  5. 坐等一个广州... (相似度: 0.000)
+
+处理后总数据: 6616 条
+
+新话题分布:
+  Topic 0: 216条
+  Topic 1: 407条
+  Topic 2: 790条
+  Topic 3: 746条
+  Topic 4: 675条
+  Topic 5: 307条
+  Topic 6: 824条
+  Topic 8: 2030条
+  Topic 9: 272条
+  Topic 10: 349条
+
+保存至: data/聚类结果/zhihu/clustered_data_semantic_split.csv
+
+保存子话题单独文件:
+  exclusion: 2030条 -> data/聚类结果/zhihu/topic7_semantic_exclusion.csv
+  language: 272条 -> data/聚类结果/zhihu/topic7_semantic_language.csv
+  shanghai_general: 349条 -> data/聚类结果/zhihu/topic7_semantic_shanghai_general.csv
+  
+  
+  import os
+import re
+import warnings
+from collections import Counter
+
+import jieba
+import jieba.posseg as pseg
+import matplotlib
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import umap
+from sentence_transformers import SentenceTransformer, util
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score, silhouette_samples
+from sklearn.metrics.pairwise import cosine_similarity
+from sklearn.preprocessing import normalize
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.decomposition import TruncatedSVD
+
+# 解决字体警告
+matplotlib.use('Agg')
+warnings.filterwarnings('ignore')
+
+# ==================== 配置 ====================
+input_file = 'data/zhihu_final_with_ip.csv'
+output_dir = 'data/聚类结果/zhihu'
+os.makedirs(output_dir, exist_ok=True)
+
+# 话题数量配置（使用之前有效的7个话题）
+NUM_TOPICS = 7
+
+# 相似度阈值（宽松，保留更多数据）
+WORD_SIMILARITY_THRESHOLD = 0.25
+SENTENCE_SIMILARITY_THRESHOLD = 0.25
+TITLE_RELEVANCE_THRESHOLD = 0.40  # 标题关联度阈值
+
+# 本地模型路径
+LOCAL_MODEL_PATH = './models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2'
+
+# 设置字体
+plt.rcParams['font.sans-serif'] = ['DejaVu Sans']
+plt.rcParams['axes.unicode_minus'] = False
+
+# ==================== 海派文化核心关键词（保留之前有效的） ====================
+RELEVANT_KEYWORDS = {
+    # 核心地域词
+    '上海', '上海人', '上海话', '沪语', '沪漂', '海派', '魔都',
+    # 地域相关
+    '外地人', '本地人', '阿乡', '硬盘', 'YP', 'yp', '乡下人', '外省人',
+    # 负面情绪
+    '排外', '歧视', '优越感', '看不起', '反感', '讨厌', '愤怒', '鄙视', '瞧不起',
+    # 文化相关
+    '石库门', '弄堂', '方言', '吴语', '本帮菜', '生煎', '小笼包', '南翔', '小杨生煎',
+    # 城市发展
+    '房价', '买房', '租房', '拆迁', '内环', '外环', '学区', '限购',
+    # 刻板印象
+    '蜜雪冰城', '沪币', '精致穷', '网红', '小资', '咖啡',
+    # 人物称呼
+    '阿姨', '爷叔', '沪爷', '310',
+    # 情感词
+    '喜欢', '热爱', '怀念', '无奈', '气愤',
+    # 房价相关
+    '房价下跌', '房价上涨', '买不起', '买房难', '首付', '贷款', '按揭', '月供', '房贷',
+    '房产', '二手房', '新房', '老破小', '学区房',
+    # 金额相关
+    '万', '亿', '存款', '工资', '月薪', '收入',
+    # 教育/医疗/配套
+    '教育', '医疗', '地铁', '学校', '医院', '商圈',
+    # 上海地标
+    '陆家嘴', '外滩', '静安寺', '人民广场', '南京西路',
+}
+
+DOMAIN_WORDS = RELEVANT_KEYWORDS | {
+    '上海房价', '上海楼市', '小区', '房子', '新房', '老房子',
+    '就业', '工资', '公司', '教育', '医疗', '通勤', '地铁', '商圈',
+    '月薪', '收入', '拆迁户', '土著', '新上海人', '小杨生煎',
+}
+
+# ==================== 停用词 ====================
+STOP_WORDS = {
+    '的', '了', '在', '是', '有', '我', '你', '他', '她', '它', 
+    '个', '这', '那', '都', '就', '也', '还', '要', '对', '人',
+    '感觉', '觉得', '就是', '怎么', '这个', '现在', '没有', 
+    '可以', '什么', '一个', '一些', '一下', '能', '会', '去',
+    'up', 'up主', '谢谢', '加油', '支持', '点赞', '收藏', 
+    '关注', '博主', '作者', '视频', '哈哈', '呵呵', '嘻嘻',
+    '东西', '事情', '地方', '时候', '真的', '还是', '已经', '可能',
+    '因为', '所以', '如果', '但是', '而且', '然后', '非常', '特别',
+    '比较', '很多', '有点', '有些', '我们', '你们', '他们',
+    '自己', '别人', '大家', '人家', '知道', '看到', '听说',
+    # 过滤无意义词
+    '光明', '文笔', '答主', '不错', '中肯', '确实', '还好', '图片', '查看',
+}
+
+# ==================== 同义词映射表 ====================
+SYNONYM_MAP = {
+    '排外': ['排外', '排斥', '排挤', '排斥外人', '排他'],
+    '歧视': ['歧视', '看不起', '瞧不起', '鄙视', '轻蔑'],
+    '上海话': ['上海话', '沪语', '上海闲话'],
+    '外地人': ['外地人', '外来人口', 'YP', '硬盘', '阿乡'],
+    '本地人': ['本地人', '土著', '老上海', '310'],
+    '房价': ['房价', '买房', '购房', '楼市', '房市'],
+    '生煎': ['生煎', '生煎包', '小杨生煎'],
+}
+
+# ==================== 话题关键词权重 ====================
+TOPIC_NAME_BONUS = {
+    '上海人': 4.5, '外地人': 4.5, '本地人': 4.5,
+    '歧视': 4.0, '排外': 4.0, '优越感': 3.8,
+    '上海话': 4.5, '沪语': 4.5, '方言': 4.0,
+    '房价': 4.5, '买房': 4.0, '拆迁': 4.0,
+    '生煎': 3.5, '小笼包': 3.5, 'YP': 4.0, '硬盘': 4.0,
+}
+
+# ==================== 生成参考句子 ====================
+def generate_reference_sentences():
+    sentences = [
+        "上海人排外", "上海人看不起外地人", "上海人歧视外地人",
+        "上海人优越感太强", "外地人在上海被歧视", "YP滚出上海",
+        "上海话正在消失", "上海话没人说了", "沪语流失严重",
+        "保护上海话", "上海房价太高", "上海买不起房",
+        "上海拆迁暴富", "沪漂生活压力大",
+        "上海生煎好吃", "上海小笼包好吃", "喜欢上海的海派文化",
+    ]
+    return list(set(sentences))
+
+# ==================== 辅助函数 ====================
+def ensure_text(value):
+    return '' if pd.isna(value) else str(value).strip()
+
+def register_words():
+    for word in DOMAIN_WORDS:
+        jieba.add_word(word)
+    for synonyms in SYNONYM_MAP.values():
+        for syn in synonyms:
+            jieba.add_word(syn)
+
+def preprocess_for_keywords(text):
+    words = pseg.cut(ensure_text(text))
+    cleaned = []
+    for word, flag in words:
+        token = word.strip()
+        if len(token) <= 1:
+            continue
+        if token in STOP_WORDS:
+            continue
+        if re.fullmatch(r'\d+(?:\.\d+)?', token):
+            continue
+        if token in DOMAIN_WORDS:
+            cleaned.append(token)
+        elif flag.startswith(('n', 'v', 'a', 'an', 'vn')) or flag in {'ns', 'nr', 'nt', 'nz', 'i'}:
+            if len(token) >= 2:
+                cleaned.append(token)
+    return ' '.join(cleaned)
+
+def load_embedding_model():
+    try:
+        if os.path.exists(LOCAL_MODEL_PATH):
+            print(f'从本地加载模型: {LOCAL_MODEL_PATH}')
+            return SentenceTransformer(LOCAL_MODEL_PATH)
+        else:
+            print(f'模型不存在: {LOCAL_MODEL_PATH}')
+            return None
+    except Exception as e:
+        print(f'模型加载失败: {e}')
+        return None
+
+def word_similarity_match(text, synonym_map):
+    if not isinstance(text, str):
+        return False, 0.0
+    text_lower = text.lower()
+    max_score = 0.0
+    for concept, synonyms in synonym_map.items():
+        for syn in synonyms:
+            if syn.lower() in text_lower:
+                score = min(1.0, len(syn) / 10.0 + 0.5)
+                if score > max_score:
+                    max_score = score
+    return max_score > 0, max_score
+
+def create_dual_engine_checker(model, ref_sentences, synonym_map, word_threshold, sentence_threshold):
+    ref_embeddings = model.encode(ref_sentences, convert_to_tensor=True)
+    def is_relevant(content):
+        if not isinstance(content, str) or len(content) < 3:
+            return False
+        for kw in RELEVANT_KEYWORDS:
+            if kw in content:
+                return True
+        word_match, word_score = word_similarity_match(content, synonym_map)
+        if word_match and word_score >= word_threshold:
+            return True
+        try:
+            content_emb = model.encode(content, convert_to_tensor=True)
+            cos_scores = util.pytorch_cos_sim(content_emb, ref_embeddings)[0]
+            if cos_scores.max().item() >= sentence_threshold:
+                return True
+        except:
+            pass
+        return False
+    return is_relevant
+
+# ==================== 标题关联度分析 ====================
+def analyze_title_comment_relevance(df, model, threshold=0.40):
+    print('\n' + '=' * 60)
+    print('评论-标题关联度分析')
+    print('=' * 60)
+    
+    df['title_relevance_score'] = 0.5
+    df['is_relevant_to_title'] = True
+    df['title_short'] = df['title'].apply(lambda x: x[:50] if isinstance(x, str) else '')
+    
+    if 'title' not in df.columns:
+        print('数据中没有 title 列，跳过关联度分析')
+        return df
+    
+    has_title = (df['title'].notna()) & (df['title'] != '') & (df['title'].str.len() > 5)
+    has_comment = (df['clean_content'].notna()) & (df['clean_content'] != '') & (df['clean_content'].str.len() > 5)
+    valid_idx = has_title & has_comment
+    
+    if valid_idx.sum() == 0:
+        print('没有有效的标题-评论对')
+        return df
+    
+    print(f'分析 {valid_idx.sum()} 条评论-标题对...')
+    
+    titles = df.loc[valid_idx, 'title'].tolist()
+    comments = df.loc[valid_idx, 'clean_content'].tolist()
+    
+    title_embeddings = model.encode(titles, batch_size=32, show_progress_bar=True)
+    comment_embeddings = model.encode(comments, batch_size=32, show_progress_bar=True)
+    
+    similarities = cosine_similarity(comment_embeddings, title_embeddings).diagonal()
+    
+    df.loc[valid_idx, 'title_relevance_score'] = similarities
+    df['is_relevant_to_title'] = df['title_relevance_score'] >= threshold
+    
+    relevant_count = df['is_relevant_to_title'].sum()
+    total = len(df)
+    print(f'\n关联度统计 (阈值={threshold}):')
+    print(f'  - 相关: {relevant_count} 条 ({relevant_count/total*100:.1f}%)')
+    print(f'  - 不相关: {total - relevant_count} 条 ({(total-relevant_count)/total*100:.1f}%)')
+    print(f'  - 平均关联度: {df["title_relevance_score"].mean():.3f}')
+    print(f'  - 中位数关联度: {df["title_relevance_score"].median():.3f}')
+    
+    print(f'\n关联度分布:')
+    bins = [(0, 0.2), (0.2, 0.4), (0.4, 0.6), (0.6, 0.8), (0.8, 1.0)]
+    for low, high in bins:
+        count = len(df[(df['title_relevance_score'] >= low) & (df['title_relevance_score'] < high)])
+        pct = count / total * 100
+        bar = '█' * int(pct / 2)
+        print(f'  {low:.1f}-{high:.1f}: {count:>4}条 ({pct:>5.1f}%) {bar}')
+    
+    print('\n高关联度样例 (>0.7):')
+    high_relevance = df[df['title_relevance_score'] > 0.7].head(5)
+    for _, row in high_relevance.iterrows():
+        title = row['title'][:50] + '...' if len(row['title']) > 50 else row['title']
+        comment = row['clean_content'][:60] + '...' if len(row['clean_content']) > 60 else row['clean_content']
+        print(f'  标题: {title}')
+        print(f'  评论: {comment}')
+        print(f'  关联度: {row["title_relevance_score"]:.3f}')
+        print()
+    
+    print('\n低关联度样例 (<0.25):')
+    low_relevance = df[df['title_relevance_score'] < 0.25].head(5)
+    for _, row in low_relevance.iterrows():
+        title = row['title'][:50] + '...' if len(row['title']) > 50 else row['title']
+        comment = row['clean_content'][:60] + '...' if len(row['clean_content']) > 60 else row['clean_content']
+        print(f'  标题: {title}')
+        print(f'  评论: {comment}')
+        print(f'  关联度: {row["title_relevance_score"]:.3f}')
+        print()
+    
+    return df
+
+def analyze_relevance_by_topic(df, topic_col='topic_id'):
+    if 'title_relevance_score' not in df.columns:
+        return
+    
+    print('\n' + '=' * 60)
+    print('各话题评论-标题关联度分析')
+    print('=' * 60)
+    
+    for topic in sorted(df[topic_col].unique()):
+        topic_df = df[df[topic_col] == topic]
+        avg_relevance = topic_df['title_relevance_score'].mean()
+        
+        print(f'\nTopic {topic}:')
+        print(f'  评论数: {len(topic_df)}')
+        print(f'  平均关联度: {avg_relevance:.3f}')
+        if avg_relevance > 0.55:
+            print(f'  评价: 评论与标题高度相关 ✅')
+        elif avg_relevance > 0.40:
+            print(f'  评价: 评论与标题中度相关 📊')
+        else:
+            print(f'  评价: 评论与标题关联度低 ⚠️')
+
+# ==================== 聚类相关函数 ====================
+def build_clustering_embeddings(texts, model):
+    return model.encode(texts, batch_size=32, show_progress_bar=True, normalize_embeddings=True)
+
+def extract_topic_keywords(df, processed_col='processed', topn=8):
+    vectorizer = TfidfVectorizer(max_features=5000, min_df=3, max_df=0.70, tokenizer=str.split, token_pattern=None)
+    tfidf = vectorizer.fit_transform(df[processed_col])
+    terms = vectorizer.get_feature_names_out()
+
+    topic_info = []
+    cluster_keywords = {}
+
+    for label in sorted(df['topic_id'].unique()):
+        mask = (df['topic_id'].to_numpy() == label)
+        if mask.sum() == 0:
+            continue
+        center = tfidf[mask].mean(axis=0).A1
+        ranked = center.argsort()[::-1]
+        picked = []
+        
+        for idx in ranked[:100]:
+            term = terms[idx]
+            if len(term) <= 1 or term in STOP_WORDS:
+                continue
+            score = float(center[idx])
+            if term in TOPIC_NAME_BONUS:
+                score *= TOPIC_NAME_BONUS[term]
+            picked.append((term, score))
+        
+        seen = set()
+        unique_picked = []
+        for term, score in picked:
+            if term not in seen:
+                seen.add(term)
+                unique_picked.append((term, score))
+            if len(unique_picked) >= topn:
+                break
+        
+        keywords = [term for term, _ in unique_picked]
+        cluster_keywords[label] = keywords
+        topic_info.append({
+            'topic_id': label,
+            'count': int(mask.sum()),
+            'keywords': '/'.join(keywords[:6]),
+        })
+
+    return pd.DataFrame(topic_info), cluster_keywords
+
+def print_topics(df, cluster_keywords):
+    print(f'\n===== 知乎聚类结果（{len(df["topic_id"].unique())}个主题）=====\n')
+    for label in sorted(df['topic_id'].unique()):
+        count = (df['topic_id'] == label).sum()
+        keywords = cluster_keywords.get(label, [])
+        print(f'【主题{label}】({count}条): {", ".join(keywords[:7])}')
+
+def visualize_clusters(df, embeddings, output_path):
+    if len(df) < 10:
+        return
+    reducer = umap.UMAP(n_components=2, n_neighbors=15, min_dist=0.1, random_state=42)
+    coords = reducer.fit_transform(embeddings)
+    plt.figure(figsize=(14, 10))
+    labels = df['topic_id'].to_numpy()
+    for label in sorted(set(labels)):
+        mask = labels == label
+        plt.scatter(coords[mask, 0], coords[mask, 1], s=8, alpha=0.5, label=f'主题{label}')
+    plt.title(f'知乎评论聚类可视化（{len(set(labels))}个主题）', fontsize=14)
+    plt.legend(bbox_to_anchor=(1.05, 1), loc='upper left')
+    plt.tight_layout()
+    plt.savefig(output_path, dpi=150)
+    plt.close()
+
+# ==================== 主程序 ====================
+def main():
+    print('=' * 60)
+    print('知乎评论聚类分析 - 双引擎版本（含标题关联度）')
+    print('=' * 60)
+    
+    print(f'\n配置参数:')
+    print(f'  - 模型路径: {LOCAL_MODEL_PATH}')
+    print(f'  - 聚类数: {NUM_TOPICS}')
+    print(f'  - 词相似度阈值: {WORD_SIMILARITY_THRESHOLD}')
+    print(f'  - 句子相似度阈值: {SENTENCE_SIMILARITY_THRESHOLD}')
+    print(f'  - 标题关联度阈值: {TITLE_RELEVANCE_THRESHOLD}')
+    
+    print('\n正在加载知乎数据...')
+    df = pd.read_csv(input_file, encoding='utf-8-sig')
+    print(f'原始数据: {len(df)} 条')
+    
+    # 1. 删除情感无关评论
+    if 'emotion_label_id' in df.columns:
+        before = len(df)
+        df = df[df['emotion_label_id'] != 0].reset_index(drop=True)
+        print(f'删除情感无关评论: {before} -> {len(df)} 条')
+    
+    # 2. 填充缺失列
+    for col in ['clean_content', 'title']:
+        if col not in df.columns:
+            df[col] = ''
+    df['clean_content'] = df['clean_content'].fillna('').astype(str)
+    df['title'] = df['title'].fillna('').astype(str)
+    
+    # 3. 加载模型
+    model = load_embedding_model()
+    if model is None:
+        print('模型加载失败，退出')
+        return
+    
+    # 4. 生成参考句子
+    ref_sentences = generate_reference_sentences()
+    print(f'生成了 {len(ref_sentences)} 个参考句子')
+    print(f'同义词映射覆盖 {len(SYNONYM_MAP)} 个概念')
+    
+    # 5. 创建双引擎判断函数
+    print('使用双引擎判断（词相似度 + 句子相似度）')
+    is_relevant = create_dual_engine_checker(
+        model, ref_sentences, SYNONYM_MAP,
+        word_threshold=WORD_SIMILARITY_THRESHOLD,
+        sentence_threshold=SENTENCE_SIMILARITY_THRESHOLD
+    )
+    
+    # 6. 过滤海派文化相关评论
+    print('\n正在过滤海派文化相关评论...')
+    df['is_relevant'] = df['clean_content'].apply(is_relevant)
+    before = len(df)
+    df = df[df['is_relevant'] == True].reset_index(drop=True)
+    print(f'海派文化过滤: {before} -> {len(df)} 条 ({len(df)/before*100:.1f}%)')
+    
+    if len(df) < 100:
+        print('过滤后数据不足')
+        return
+    
+    # 7. 准备文本
+    df['analysis_text'] = df.apply(lambda row: row['title'] + ' ' + row['clean_content'], axis=1)
+    register_words()
+    
+    print('\n正在分词预处理...')
+    df['processed'] = df['analysis_text'].apply(preprocess_for_keywords)
+    # 只过滤空文本，不过滤短文本
+    df = df[df['processed'].str.len() > 0].reset_index(drop=True)
+    print(f'预处理后剩余 {len(df)} 条')
+    
+    # 打印样例
+    print('\n===== 预处理样例 =====')
+    for i in range(min(3, len(df))):
+        print(f'{i+1}. 原文: {df.iloc[i]["analysis_text"][:80]}...')
+        print(f'   处理后: {df.iloc[i]["processed"][:80]}...')
+        print()
+    
+    # 8. 构建向量
+    print('\n正在构建语义向量...')
+    embeddings = build_clustering_embeddings(df['analysis_text'].tolist(), model)
+    print(f'向量维度: {embeddings.shape}')
+    
+    # 9. 聚类
+    print(f'\n正在进行 KMeans 聚类（k={NUM_TOPICS}）...')
+    kmeans = KMeans(n_clusters=NUM_TOPICS, random_state=42, n_init=20)
+    df['topic_id'] = kmeans.fit_predict(embeddings)
+    sil_score = silhouette_score(embeddings, df['topic_id'])
+    print(f'轮廓系数: {sil_score:.4f}')
+    
+    # 10. 基于语义相似度提取排外话题
+    print('\n' + '=' * 60)
+    print('基于语义相似度提取排外与歧视话题')
+    print('=' * 60)
+    
+    exclusion_ref = [
+        "上海人排外看不起外地人", "上海人歧视外地人", "上海人优越感太强",
+        "外地人在上海被歧视", "上海本地人看不起外地人", "YP滚出上海",
+    ]
+    exclusion_ref_embeddings = model.encode(exclusion_ref, convert_to_tensor=True)
+    exclusion_keywords = ['排外', '歧视', '优越感', '看不起', 'YP', '硬盘']
+    
+    def is_exclusion_comment(text):
+        if not isinstance(text, str) or len(text) < 5:
+            return False, 0
+        for kw in exclusion_keywords:
+            if kw in text:
+                return True, 1.0
+        try:
+            text_emb = model.encode(text, convert_to_tensor=True)
+            cos_scores = util.pytorch_cos_sim(text_emb, exclusion_ref_embeddings)[0]
+            max_sim = cos_scores.max().item()
+            return max_sim >= 0.5, max_sim
+        except:
+            return False, 0
+    
+    exclusion_results = df['clean_content'].apply(lambda x: pd.Series(is_exclusion_comment(x)))
+    df['is_exclusion'] = exclusion_results[0]
+    df['exclusion_score'] = exclusion_results[1]
+    
+    exclusion_count = df['is_exclusion'].sum()
+    print(f'\n找到 {exclusion_count} 条排外相关评论')
+    
+    if exclusion_count > 0:
+        max_topic = df['topic_id'].max() + 1
+        df.loc[df['is_exclusion'], 'topic_id'] = max_topic
+        print(f'创建新话题: Topic {max_topic} (排外与歧视)')
+        print(f'平均语义相似度: {df[df["is_exclusion"]]["exclusion_score"].mean():.3f}')
+        
+        print('\n排外评论样例:')
+        for i, row in enumerate(df[df['is_exclusion']].head(5).iterrows()):
+            print(f'  {i+1}. {row[1]["clean_content"][:80]}...')
+    
+    # 11. 提取关键词
+    topic_summary, cluster_keywords = extract_topic_keywords(df)
+    print_topics(df, cluster_keywords)
+    
+    # 12. 标题关联度分析
+    df = analyze_title_comment_relevance(df, model, threshold=TITLE_RELEVANCE_THRESHOLD)
+    analyze_relevance_by_topic(df)
+    
+    # 13. 保存结果
+    clustered_path = os.path.join(output_dir, 'clustered_data.csv')
+    keywords_path = os.path.join(output_dir, 'topic_keywords.csv')
+    figure_path = os.path.join(output_dir, 'cluster_visualization.png')
+    title_relevance_path = os.path.join(output_dir, 'title_relevance_analysis.csv')
+    
+    df.to_csv(clustered_path, index=False, encoding='utf-8-sig')
+    topic_summary.to_csv(keywords_path, index=False, encoding='utf-8-sig')
+    visualize_clusters(df, embeddings, figure_path)
+    
+    # 保存标题关联度分析结果
+    relevance_summary = df.groupby('topic_id').agg({
+        'title_relevance_score': ['mean', 'std', 'count'],
+        'is_relevant_to_title': 'sum'
+    }).round(4)
+    relevance_summary.to_csv(title_relevance_path, encoding='utf-8-sig')
+    
+    print(f'\n结果已保存:')
+    print(f'  - 聚类数据: {clustered_path}')
+    print(f'  - 主题关键词: {keywords_path}')
+    print(f'  - 标题关联度分析: {title_relevance_path}')
+    print(f'  - 可视化: {figure_path}')
+    
+    print('\n' + '=' * 60)
+    print('聚类完成！')
+    print('=' * 60)
+
+if __name__ == '__main__':
+    main()
+    
+    
+import pandas as pd
+import numpy as np
+import os
+from sentence_transformers import SentenceTransformer, util
+
+# ==================== 配置 ====================
+ZHIHU_FILE = 'data/聚类结果/zhihu/clustered_data.csv'
+OUTPUT_DIR = 'data/聚类结果/zhihu'
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+LOCAL_MODEL_PATH = './models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2'
+
+# ==================== 加载模型 ====================
+def load_model():
+    try:
+        if os.path.exists(LOCAL_MODEL_PATH):
+            print(f'从本地加载模型: {LOCAL_MODEL_PATH}')
+            return SentenceTransformer(LOCAL_MODEL_PATH)
+        else:
+            print(f'模型不存在: {LOCAL_MODEL_PATH}')
+            return None
+    except Exception as e:
+        print(f'模型加载失败: {e}')
+        return None
+
+# ==================== 基于语义相似度拆分Topic 7 ====================
+def process_zhihu_topic7_semantic(df_topic7, model):
+    """
+    基于语义相似度将知乎Topic 7拆分成多个子话题
+    """
+    
+    print(f'原始Topic 7数据: {len(df_topic7)} 条')
+    
+    # 1. 定义各子话题的参考句子（用于语义匹配）
+    exclusion_ref = [
+        "上海人排外看不起外地人",
+        "上海人歧视外地人",
+        "上海人优越感太强",
+        "外地人在上海被歧视",
+        "上海本地人看不起外地人",
+        "上海人反感外地人",
+        "YP滚出上海",
+        "外地人滚出上海",
+        "上海人瞧不起乡下人",
+    ]
+    
+    language_ref = [
+        "上海话正在消失",
+        "上海话没人说了",
+        "沪语流失严重",
+        "年轻人不会说上海话",
+        "保护上海话",
+        "沪语应该被保护",
+        "上海话快灭绝了",
+        "怀念上海话",
+    ]
+    
+    # 2. 编码参考句子
+    exclusion_emb = model.encode(exclusion_ref, convert_to_tensor=True)
+    language_emb = model.encode(language_ref, convert_to_tensor=True)
+    
+    # 3. 定义判断函数
+    def classify_comment(text):
+        if not isinstance(text, str) or len(text) < 10:
+            return 'shanghai_general', 0
+        
+        # 编码评论
+        text_emb = model.encode(text, convert_to_tensor=True)
+        
+        # 计算与各类别的语义相似度
+        exclusion_sim = util.pytorch_cos_sim(text_emb, exclusion_emb).max().item()
+        language_sim = util.pytorch_cos_sim(text_emb, language_emb).max().item()
+        
+        # 分类逻辑
+        if exclusion_sim > 0.55 and exclusion_sim > language_sim:
+            return 'exclusion', exclusion_sim
+        elif language_sim > 0.55:
+            return 'language', language_sim
+        else:
+            return 'shanghai_general', max(exclusion_sim, language_sim)
+    
+    # 4. 应用到所有评论
+    print('\n计算语义相似度...')
+    results = df_topic7['clean_content'].apply(classify_comment)
+    
+    df_topic7['sub_topic'] = [r[0] for r in results]
+    df_topic7['similarity_score'] = [r[1] for r in results]
+    
+    # 5. 统计结果
+    exclusion_count = (df_topic7['sub_topic'] == 'exclusion').sum()
+    language_count = (df_topic7['sub_topic'] == 'language').sum()
+    general_count = (df_topic7['sub_topic'] == 'shanghai_general').sum()
+    
+    print(f'\n拆分结果（语义相似度阈值0.55）:')
+    print(f'  - 排外与歧视: {exclusion_count} 条 ({exclusion_count/len(df_topic7)*100:.1f}%)')
+    print(f'  - 沪语保护: {language_count} 条 ({language_count/len(df_topic7)*100:.1f}%)')
+    print(f'  - 泛上海话题: {general_count} 条 ({general_count/len(df_topic7)*100:.1f}%)')
+    
+    # 6. 分配新话题ID
+    max_topic = df_topic7['topic_id'].max()
+    
+    df_topic7['original_topic'] = df_topic7['topic_id']
+    df_topic7.loc[df_topic7['sub_topic'] == 'exclusion', 'topic_id'] = max_topic + 1
+    df_topic7.loc[df_topic7['sub_topic'] == 'language', 'topic_id'] = max_topic + 2
+    df_topic7.loc[df_topic7['sub_topic'] == 'shanghai_general', 'topic_id'] = max_topic + 3
+    
+    # 7. 显示样例
+    print('\n排外评论样例（语义匹配）:')
+    exclusion_samples = df_topic7[df_topic7['sub_topic'] == 'exclusion'].head(5)
+    for i, row in enumerate(exclusion_samples.iterrows()):
+        print(f'  {i+1}. {row[1]["clean_content"][:80]}... (相似度: {row[1]["similarity_score"]:.3f})')
+    
+    print('\n沪语评论样例（语义匹配）:')
+    language_samples = df_topic7[df_topic7['sub_topic'] == 'language'].head(5)
+    for i, row in enumerate(language_samples.iterrows()):
+        print(f'  {i+1}. {row[1]["clean_content"][:80]}... (相似度: {row[1]["similarity_score"]:.3f})')
+    
+    print('\n泛上海评论样例（语义匹配）:')
+    general_samples = df_topic7[df_topic7['sub_topic'] == 'shanghai_general'].head(5)
+    for i, row in enumerate(general_samples.iterrows()):
+        print(f'  {i+1}. {row[1]["clean_content"][:80]}... (相似度: {row[1]["similarity_score"]:.3f})')
+    
+    return df_topic7
+
+# ==================== 主程序 ====================
+def main():
+    print('=' * 60)
+    print('知乎Topic 7语义拆分（基于语义相似度）')
+    print('=' * 60)
+    
+    # 1. 加载数据
+    print('\n加载知乎聚类结果...')
+    df = pd.read_csv(ZHIHU_FILE, encoding='utf-8-sig')
+    print(f'总数据: {len(df)} 条')
+    
+    # 显示原始话题分布
+    print(f'\n原始话题分布:')
+    for topic in sorted(df['topic_id'].unique()):
+        count = len(df[df['topic_id'] == topic])
+        print(f'  Topic {topic}: {count}条')
+    
+    # 2. 提取Topic 7
+    df_topic7 = df[df['topic_id'] == 7].copy()
+    print(f'\n提取Topic 7: {len(df_topic7)} 条')
+    
+    if len(df_topic7) == 0:
+        print('没有找到Topic 7')
+        return
+    
+    # 3. 加载模型
+    model = load_model()
+    if model is None:
+        print('模型加载失败，无法进行语义拆分')
+        return
+    
+    # 4. 语义拆分Topic 7
+    df_topic7_processed = process_zhihu_topic7_semantic(df_topic7, model)
+    
+    # 5. 合并回原数据
+    df_other = df[df['topic_id'] != 7].copy()
+    df_final = pd.concat([df_other, df_topic7_processed], ignore_index=True)
+    
+    print(f'\n处理后总数据: {len(df_final)} 条')
+    print(f'\n新话题分布:')
+    for topic in sorted(df_final['topic_id'].unique()):
+        count = len(df_final[df_final['topic_id'] == topic])
+        # 显示话题标签
+        if topic in df_final['sub_topic'].values:
+            label = df_final[df_final['topic_id'] == topic]['sub_topic'].iloc[0]
+            print(f'  Topic {topic}: {count}条 ({label})')
+        else:
+            print(f'  Topic {topic}: {count}条')
+    
+    # 6. 保存结果
+    output_path = os.path.join(OUTPUT_DIR, 'clustered_data_semantic_split.csv')
+    df_final.to_csv(output_path, index=False, encoding='utf-8-sig')
+    print(f'\n保存至: {output_path}')
+    
+    # 7. 保存各子话题单独文件
+    print('\n保存子话题单独文件:')
+    for sub_topic in ['exclusion', 'language', 'shanghai_general']:
+        sub_df = df_final[df_final['sub_topic'] == sub_topic]
+        if len(sub_df) > 0:
+            sub_path = os.path.join(OUTPUT_DIR, f'topic7_semantic_{sub_topic}.csv')
+            sub_df.to_csv(sub_path, index=False, encoding='utf-8-sig')
+            print(f'  {sub_topic}: {len(sub_df)}条 -> {sub_path}')
+    
+    print('\n' + '=' * 60)
+    print('语义拆分完成！')
+    print('=' * 60)
+
+if __name__ == '__main__':
+    main()
+载数据...
+B站: 6514 条, 话题: [0, 1, 2, 3, 4, 5, 6]
+知乎: 6616 条, 话题: [0, 1, 2, 3, 4, 5, 6, 8, 9, 10]
+
+加载模型...
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10514.42it/s]
+
+计算B站话题中心...
+  编码话题 4 (1278 条)...
+  编码话题 0 (945 条)...
+  编码话题 1 (706 条)...
+  编码话题 6 (482 条)...
+  编码话题 2 (729 条)...
+  编码话题 5 (905 条)...
+  编码话题 3 (494 条)...
+
+计算知乎话题中心...
+  编码话题 4 (465 条)...
+  编码话题 2 (614 条)...
+  编码话题 6 (707 条)...
+  编码话题 1 (351 条)...
+  编码话题 3 (650 条)...
+  编码话题 0 (203 条)...
+  编码话题 5 (248 条)...
+  编码话题 8 (2012 条)...
+  编码话题 10 (220 条)...
+  编码话题 9 (264 条)...
+
+自动匹配结果（阈值=0.8）:
+  知乎话题 0 未匹配 (最佳相似度: 0.719 < 0.8)
+  知乎话题 1 -> B站话题 5 (相似度: 0.937)
+  知乎话题 2 -> B站话题 6 (相似度: 0.879)
+  知乎话题 3 -> B站话题 6 (相似度: 0.928)
+  知乎话题 4 -> B站话题 1 (相似度: 0.868)
+  知乎话题 5 -> B站话题 6 (相似度: 0.903)
+  知乎话题 6 -> B站话题 6 (相似度: 0.944)
+  知乎话题 8 -> B站话题 0 (相似度: 0.973)
+  知乎话题 9 -> B站话题 0 (相似度: 0.924)
+  知乎话题 10 -> B站话题 0 (相似度: 0.942)
+
+匹配成功: 9 对
+未匹配的知乎话题: [0]
+未被匹配的B站话题: [2, 3, 4]
+
+统一话题统计:
+------------------------------------------------------------
+本帮菜: B站=1104, 知乎=407, 合计=1511 ██████████████████████████████
+房价: B站=539, 知乎=2667, 合计=3206 ████████████████████████████████████████████████████████████████
+阿姨: B站=839, 知乎=675, 合计=1514 ██████████████████████████████
+排外: B站=1038, 知乎=2651, 合计=3689 █████████████████████████████████████████████████████████████████████████
+上海: B站=967, 知乎=0, 合计=967 ███████████████████
+上海话: B站=564, 知乎=0, 合计=564 ███████████
+房价: B站=1463, 知乎=0, 合计=1463 █████████████████████████████
+知乎独有0: B站=0, 知乎=216, 合计=216 ████
+
+合并数据保存至: data/聚类结果/merged/merged_data_auto.csv
+统计表保存至: data/聚类结果/merged/unified_stats_auto.csv
+映射关系保存至: data/聚类结果/merged/topic_mapping_auto.csv
+相似度矩阵保存至: data/聚类结果/merged/similarity_matrix.csv
+
+加载数据...
+B站: 6514 条
+知乎: 6616 条
+
+统一话题统计:
+排外与歧视: B站=1038, 知乎=2705, 合计=3743 ██████████████████████████████████████████████████████████████████████████
+老上海文化: B站=839, 知乎=0, 合计=839 ████████████████
+城市形象与发展: B站=967, 知乎=1139, 合计=2106 ██████████████████████████████████████████
+沪语保护: B站=564, 知乎=272, 合计=836 ████████████████
+房价焦虑: B站=2002, 知乎=746, 合计=2748 ██████████████████████████████████████████████████████
+美食文化: B站=1104, 知乎=407, 合计=1511 ██████████████████████████████
+社会经济与阶级印象: B站=0, 知乎=1131, 合计=1131 ██████████████████████
+地域差异: B站=0, 知乎=216, 合计=216 ████
+
+合并数据保存至: data/聚类结果/merged/merged_data_final.csv
+统计表保存完成
+
+合并完成！
+
+import pandas as pd
+import os
+
+# ==================== 配置 ====================
+BILIBILI_FILE = 'data/聚类结果/bilibili/clustered_data.csv'
+ZHIHU_FILE = 'data/聚类结果/zhihu/clustered_data_semantic_split.csv'
+OUTPUT_DIR = 'data/聚类结果/merged'
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+# ==================== 最终映射（合并沪币梗到社会经济阶级） ====================
+UNIFIED_TOPICS = {
+    '排外与歧视': {
+        'bilibili_topics': [0],
+        'zhihu_topics': [4, 8]
+    },
+    '老上海文化': {
+        'bilibili_topics': [1],
+        'zhihu_topics': []
+    },
+    '城市形象与发展': {
+        'bilibili_topics': [2],
+        'zhihu_topics': [2, 10]
+    },
+    '沪语保护': {
+        'bilibili_topics': [3],
+        'zhihu_topics': [9]
+    },
+    '房价焦虑': {
+        'bilibili_topics': [4, 6],
+        'zhihu_topics': [3]
+    },
+    '美食文化': {
+        'bilibili_topics': [5],
+        'zhihu_topics': [1]
+    },
+    '社会经济与阶级印象': {
+        'bilibili_topics': [],
+        'zhihu_topics': [5, 6]   # T5沪币梗 + T6社会阶级
+    },
+    '地域差异': {
+        'bilibili_topics': [],
+        'zhihu_topics': [0]
+    },
+}
+
+# ==================== 加载数据 ====================
+print('加载数据...')
+df_b = pd.read_csv(BILIBILI_FILE, encoding='utf-8-sig')
+df_z = pd.read_csv(ZHIHU_FILE, encoding='utf-8-sig')
+print(f'B站: {len(df_b)} 条')
+print(f'知乎: {len(df_z)} 条')
+
+# ==================== 构建映射 ====================
+bilibili_to_unified = {}
+zhihu_to_unified = {}
+unified_id = 0
+unified_name_map = {}
+
+for name, config in UNIFIED_TOPICS.items():
+    for bt in config['bilibili_topics']:
+        bilibili_to_unified[bt] = unified_id
+    for zt in config['zhihu_topics']:
+        zhihu_to_unified[zt] = unified_id
+    unified_name_map[unified_id] = name
+    unified_id += 1
+
+# 映射
+df_b['unified_topic'] = df_b['topic_id'].map(bilibili_to_unified)
+df_z['unified_topic'] = df_z['topic_id'].map(zhihu_to_unified)
+df_b['unified_name'] = df_b['unified_topic'].map(unified_name_map)
+df_z['unified_name'] = df_z['unified_topic'].map(unified_name_map)
+df_b['platform'] = 'bilibili'
+df_z['platform'] = 'zhihu'
+
+df_merged = pd.concat([df_b, df_z], ignore_index=True)
+
+# ==================== 统计 ====================
+print('\n统一话题统计:')
+stats = []
+for uid in sorted(df_merged['unified_topic'].unique()):
+    b_cnt = len(df_merged[(df_merged['platform'] == 'bilibili') & (df_merged['unified_topic'] == uid)])
+    z_cnt = len(df_merged[(df_merged['platform'] == 'zhihu') & (df_merged['unified_topic'] == uid)])
+    total = b_cnt + z_cnt
+    name = unified_name_map[uid]
+    bar = '█' * (total // 50)
+    print(f'{name}: B站={b_cnt}, 知乎={z_cnt}, 合计={total} {bar}')
+    stats.append({'unified_name': name, 'bilibili': b_cnt, 'zhihu': z_cnt, 'total': total})
+
+# ==================== 保存 ====================
+merged_path = os.path.join(OUTPUT_DIR, 'merged_data_final.csv')
+df_merged.to_csv(merged_path, index=False, encoding='utf-8-sig')
+print(f'\n合并数据保存至: {merged_path}')
+pd.DataFrame(stats).to_csv(os.path.join(OUTPUT_DIR, 'unified_stats_final.csv'), index=False, encoding='utf-8-sig')
+print('统计表保存完成')
+
+print('\n合并完成！')
+
+
+import pandas as pd
+import numpy as np
+from sentence_transformers import SentenceTransformer
+from sklearn.metrics.pairwise import cosine_similarity
+import os
+
+# ==================== 配置 ====================
+BILIBILI_FILE = 'data/聚类结果/bilibili/clustered_data.csv'
+ZHIHU_FILE = 'data/聚类结果/zhihu/clustered_data_semantic_split.csv'
+OUTPUT_DIR = 'data/聚类结果/merged'
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+LOCAL_MODEL_PATH = './models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2'
+SIMILARITY_THRESHOLD = 0.8   # 匹配阈值
+
+# ==================== 加载数据 ====================
+print('加载数据...')
+df_b = pd.read_csv(BILIBILI_FILE, encoding='utf-8-sig')
+df_z = pd.read_csv(ZHIHU_FILE, encoding='utf-8-sig')
+
+print(f'B站: {len(df_b)} 条, 话题: {sorted(df_b["topic_id"].unique())}')
+print(f'知乎: {len(df_z)} 条, 话题: {sorted(df_z["topic_id"].unique())}')
+
+# ==================== 加载模型 ====================
+print('\n加载模型...')
+model = SentenceTransformer(LOCAL_MODEL_PATH)
+
+# ==================== 计算每个话题的中心向量 ====================
+def compute_topic_centers(df, model, text_col='clean_content'):
+    topic_centers = {}
+    for topic in df['topic_id'].unique():
+        texts = df[df['topic_id'] == topic][text_col].fillna('').astype(str).tolist()
+        texts = [t for t in texts if len(t) > 10]
+        if len(texts) == 0:
+            continue
+        print(f'  编码话题 {topic} ({len(texts)} 条)...')
+        embeddings = model.encode(texts, show_progress_bar=False, batch_size=32)
+        center = np.mean(embeddings, axis=0)
+        topic_centers[topic] = center / np.linalg.norm(center)
+    return topic_centers
+
+print('\n计算B站话题中心...')
+b_centers = compute_topic_centers(df_b, model)
+
+print('\n计算知乎话题中心...')
+z_centers = compute_topic_centers(df_z, model)
+
+# ==================== 计算相似度矩阵 ====================
+b_topics = sorted(b_centers.keys())
+z_topics = sorted(z_centers.keys())
+
+sim_matrix = np.zeros((len(b_topics), len(z_topics)))
+for i, bt in enumerate(b_topics):
+    for j, zt in enumerate(z_topics):
+        sim_matrix[i, j] = cosine_similarity([b_centers[bt]], [z_centers[zt]])[0][0]
+
+# ==================== 自动匹配：每个知乎话题找最佳B站话题 ====================
+matches = []   # 记录成功匹配 (zt, bt, similarity)
+unmatched_z = []  # 未匹配的知乎话题
+used_b = set()   # 被匹配的B站话题（一个B站可以匹配多个知乎，不限制）
+
+print('\n自动匹配结果（阈值=0.8）:')
+for j, zt in enumerate(z_topics):
+    best_i = -1
+    best_sim = 0
+    for i, bt in enumerate(b_topics):
+        if sim_matrix[i, j] > best_sim:
+            best_sim = sim_matrix[i, j]
+            best_i = i
+    if best_i >= 0 and best_sim >= SIMILARITY_THRESHOLD:
+        bt = b_topics[best_i]
+        matches.append((zt, bt, best_sim))
+        used_b.add(bt)
+        print(f'  知乎话题 {zt} -> B站话题 {bt} (相似度: {best_sim:.3f})')
+    else:
+        unmatched_z.append(zt)
+        print(f'  知乎话题 {zt} 未匹配 (最佳相似度: {best_sim:.3f} < {SIMILARITY_THRESHOLD})')
+
+# 未被匹配的B站话题（作为独立话题）
+unmatched_b = [bt for bt in b_topics if bt not in used_b]
+
+print(f'\n匹配成功: {len(matches)} 对')
+print(f'未匹配的知乎话题: {unmatched_z}')
+print(f'未被匹配的B站话题: {unmatched_b}')
+
+# ==================== 构建统一话题映射 ====================
+unified_id = 0
+b_map = {}
+z_map = {}
+unified_names = {}
+
+# 1. 匹配成功的话题：合并到同一个统一ID（以B站话题为主导）
+for zt, bt, sim in matches:
+    # 如果B站话题已经有统一ID，直接复用
+    if bt in b_map:
+        uid = b_map[bt]
+    else:
+        uid = unified_id
+        b_map[bt] = uid
+        # 临时名称，稍后根据内容细化
+        unified_names[uid] = f'话题{uid}'
+        unified_id += 1
+    z_map[zt] = uid
+
+# 2. 未匹配的B站话题：各自独立
+for bt in unmatched_b:
+    uid = unified_id
+    b_map[bt] = uid
+    unified_names[uid] = f'B站独有{bt}'
+    unified_id += 1
+
+# 3. 未匹配的知乎话题：各自独立
+for zt in unmatched_z:
+    uid = unified_id
+    z_map[zt] = uid
+    # 根据知乎话题内容命名（如果有sub_topic_label）
+    if 'sub_topic_label' in df_z.columns:
+        label = df_z[df_z['topic_id'] == zt]['sub_topic_label'].iloc[0]
+        unified_names[uid] = f'知乎-{label}'
+    else:
+        unified_names[uid] = f'知乎独有{zt}'
+    unified_id += 1
+
+# 细化已匹配的统一话题名称（基于B站话题的内容，从原始数据中获取关键词）
+# 尝试从B站数据中提取话题名称
+for bt, uid in b_map.items():
+    # 获取B站该话题的关键词（如果有keywords列）
+    if 'keywords' in df_b.columns:
+        keywords = df_b[df_b['topic_id'] == bt]['keywords'].iloc[0]
+        # 取前几个关键词作为名称
+        name_candidate = keywords.split('/')[0] if isinstance(keywords, str) else f'话题{bt}'
+        unified_names[uid] = name_candidate[:20]
+    else:
+        unified_names[uid] = f'B站话题{bt}'
+
+# 如果有zhihu独有话题，用sub_topic_label命名
+for zt, uid in z_map.items():
+    if zt in unmatched_z and 'sub_topic_label' in df_z.columns:
+        label = df_z[df_z['topic_id'] == zt]['sub_topic_label'].iloc[0]
+        unified_names[uid] = label.replace('_', ' ').title()
+
+# ==================== 应用映射到原始数据 ====================
+df_b['unified_topic'] = df_b['topic_id'].map(b_map)
+df_z['unified_topic'] = df_z['topic_id'].map(z_map)
+df_b['unified_name'] = df_b['unified_topic'].map(unified_names)
+df_z['unified_name'] = df_z['unified_topic'].map(unified_names)
+df_b['platform'] = 'bilibili'
+df_z['platform'] = 'zhihu'
+
+df_merged = pd.concat([df_b, df_z], ignore_index=True)
+
+# ==================== 统计输出 ====================
+print('\n统一话题统计:')
+print('-' * 60)
+stats = []
+for uid in sorted(df_merged['unified_topic'].unique()):
+    b_cnt = len(df_merged[(df_merged['platform'] == 'bilibili') & (df_merged['unified_topic'] == uid)])
+    z_cnt = len(df_merged[(df_merged['platform'] == 'zhihu') & (df_merged['unified_topic'] == uid)])
+    total = b_cnt + z_cnt
+    name = unified_names.get(uid, f'话题{uid}')
+    bar = '█' * (total // 50)
+    print(f'{name}: B站={b_cnt}, 知乎={z_cnt}, 合计={total} {bar}')
+    stats.append({'unified_name': name, 'bilibili': b_cnt, 'zhihu': z_cnt, 'total': total})
+
+# ==================== 保存结果 ====================
+merged_path = os.path.join(OUTPUT_DIR, 'merged_data_auto.csv')
+df_merged.to_csv(merged_path, index=False, encoding='utf-8-sig')
+print(f'\n合并数据保存至: {merged_path}')
+
+stats_df = pd.DataFrame(stats)
+stats_df.to_csv(os.path.join(OUTPUT_DIR, 'unified_stats_auto.csv'), index=False, encoding='utf-8-sig')
+print(f'统计表保存至: {OUTPUT_DIR}/unified_stats_auto.csv')
+
+# 保存映射关系
+mapping_records = []
+for bt, uid in b_map.items():
+    mapping_records.append({
+        'platform': 'bilibili',
+        'original_topic': bt,
+        'unified_id': uid,
+        'unified_name': unified_names[uid]
+    })
+for zt, uid in z_map.items():
+    mapping_records.append({
+        'platform': 'zhihu',
+        'original_topic': zt,
+        'unified_id': uid,
+        'unified_name': unified_names[uid]
+    })
+mapping_df = pd.DataFrame(mapping_records)
+mapping_df.to_csv(os.path.join(OUTPUT_DIR, 'topic_mapping_auto.csv'), index=False, encoding='utf-8-sig')
+print(f'映射关系保存至: {OUTPUT_DIR}/topic_mapping_auto.csv')
+
+# 保存相似度矩阵（可选）
+sim_df = pd.DataFrame(sim_matrix, index=b_topics, columns=z_topics)
+sim_df.to_csv(os.path.join(OUTPUT_DIR, 'similarity_matrix.csv'), encoding='utf-8-sig')
+print(f'相似度矩阵保存至: {OUTPUT_DIR}/similarity_matrix.csv')
+
+print('\n自动匹配合并完成！')
+

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Office 临时锁文件
+~$*
+
+# 本会话临时文件
+_req_dump.txt
+
+# 密钥与本地环境（切勿提交）
+.env
+*.key
+.streamlit/secrets.toml
